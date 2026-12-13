@@ -7,3 +7,10 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# PyInstaller build artifacts (from "Build standalone EXE.bat")
+app/build/
+app/dist/
+app/*.spec
+app/__pycache__/
+__pycache__/

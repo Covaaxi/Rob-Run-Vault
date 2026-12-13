@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rob Run Command Center</title>
+<style>
+:root{
+  --rr-bg:#0e0f13; --rr-bg2:#15171d; --rr-panel:#191c24; --rr-panel2:#1f2330;
+  --rr-border:#2a2f3d; --rr-text:#e7e9ee; --rr-muted:#9aa2b1;
+  --rr-accent:#f5a623;   /* money gold */
+  --rr-accent2:#e03e36;  /* crime red */
+  --rr-teal:#2fd0c6; --rr-green:#39c26b; --rr-purple:#a970ff; --rr-blue:#4ea8ff;
+  --rr-radius:14px; --rr-shadow:0 8px 30px rgba(0,0,0,.45);
+  --rr-font:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --rr-mono:"Consolas",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(245,166,35,.08), transparent 60%),
+    radial-gradient(1000px 500px at -10% 10%, rgba(224,62,54,.07), transparent 55%),
+    var(--rr-bg);
+  color:var(--rr-text);font-family:var(--rr-font);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--rr-accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.num{font-family:var(--rr-mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* Top bar */
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,rgba(14,15,19,.95),rgba(14,15,19,.82));
+  border-bottom:1px solid var(--rr-border)}
+.toprow{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px;font-size:19px}
+.brand .logo{width:34px;height:34px;flex:0 0 auto}
+.brand b{color:var(--rr-accent)}
+.brand span.c{color:var(--rr-accent2)}
+.livepills{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:7px;background:var(--rr-panel);border:1px solid var(--rr-border);
+  border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--rr-muted)}
+.pill b{color:var(--rr-text);font-family:var(--rr-mono)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--rr-green);box-shadow:0 0 8px var(--rr-green)}
+.dot.stale{background:var(--rr-muted);box-shadow:none}
+
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 0 0;scrollbar-width:thin}
+nav.tabs button{white-space:nowrap;background:transparent;border:0;color:var(--rr-muted);
+  padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;border-radius:10px 10px 0 0;position:relative}
+nav.tabs button:hover{color:var(--rr-text);background:var(--rr-panel)}
+nav.tabs button.active{color:var(--rr-accent)}
+nav.tabs button.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;
+  background:var(--rr-accent);border-radius:3px}
+
+main{padding:26px 0 70px}
+section.view{display:none;animation:fade .25s ease}
+section.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1.page{font-size:26px;margin:0 0 4px}
+.sub{color:var(--rr-muted);margin:0 0 20px;font-size:14px}
+h2.sec{font-size:17px;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+h2.sec .bar{width:4px;height:18px;background:var(--rr-accent);border-radius:3px}
+
+.grid{display:grid;gap:16px}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.cols-2,.cols-3,.cols-4{grid-template-columns:1fr}}
+
+.card{background:linear-gradient(180deg,var(--rr-panel),var(--rr-bg2));border:1px solid var(--rr-border);
+  border-radius:var(--rr-radius);padding:18px;box-shadow:var(--rr-shadow)}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px}
+.tile{display:flex;flex-direction:column;gap:4px}
+.tile .k{color:var(--rr-muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.6px}
+.tile .v{font-size:28px;font-weight:800;font-family:var(--rr-mono)}
+.tile .v.sm{font-size:21px}
+.accent{color:var(--rr-accent)} .red{color:var(--rr-accent2)} .teal{color:var(--rr-teal)}
+.green{color:var(--rr-green)} .muted{color:var(--rr-muted)} .gold{color:var(--rr-accent)}
+
+.btn{background:var(--rr-accent);color:#1a1205;border:0;border-radius:10px;padding:9px 15px;font-weight:700;
+  cursor:pointer;font-size:13.5px;font-family:var(--rr-font)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--rr-text);border:1px solid var(--rr-border)}
+.btn.ghost:hover{border-color:var(--rr-accent);color:var(--rr-accent)}
+.btn.danger{background:var(--rr-accent2);color:#fff}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+label.fld{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--rr-muted)}
+input,select{background:var(--rr-bg);border:1px solid var(--rr-border);color:var(--rr-text);
+  border-radius:9px;padding:9px 11px;font-size:14px;font-family:var(--rr-font)}
+input:focus,select:focus{outline:0;border-color:var(--rr-accent)}
+input[type=range]{padding:0}
+input[type=color]{padding:2px;height:38px;width:54px;cursor:pointer}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rr-border)}
+th{color:var(--rr-muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+tr:hover td{background:rgba(255,255,255,.015)}
+td.r,th.r{text-align:right;font-family:var(--rr-mono)}
+
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.b-common{background:#2a2f3d;color:#c6ccd8}
+.b-uncommon{background:rgba(57,194,107,.16);color:#6ee29b}
+.b-epic{background:rgba(169,112,255,.17);color:#c6a3ff}
+.b-legend{background:rgba(245,166,35,.16);color:#ffcf7a}
+.b-exotic{background:rgba(224,62,54,.18);color:#ff8d86}
+.b-basic{background:rgba(57,194,107,.14);color:#6ee29b}
+.b-add{background:rgba(78,168,255,.15);color:#9fccff}
+.b-special{background:rgba(169,112,255,.16);color:#c6a3ff}
+.b-unique{background:rgba(245,166,35,.16);color:#ffcf7a}
+
+.chk{display:flex;align-items:center;gap:11px;padding:11px 13px;border:1px solid var(--rr-border);
+  border-radius:11px;background:var(--rr-bg2);cursor:pointer;transition:.15s}
+.chk:hover{border-color:var(--rr-accent)}
+.chk.done{border-color:var(--rr-green);background:rgba(57,194,107,.06)}
+.chk input{width:18px;height:18px;accent-color:var(--rr-green);flex:0 0 auto}
+.chk .t{flex:1}
+.chk .t .nm{font-weight:600}
+.chk .t .meta{font-size:12px;color:var(--rr-muted)}
+
+.progbar{height:9px;border-radius:999px;background:var(--rr-bg);overflow:hidden;border:1px solid var(--rr-border)}
+.progbar>span{display:block;height:100%;background:linear-gradient(90deg,var(--rr-accent),var(--rr-accent2))}
+
+.acc{border:1px solid var(--rr-border);border-radius:12px;margin-bottom:10px;overflow:hidden;background:var(--rr-panel)}
+.acc>button{width:100%;text-align:left;background:transparent;border:0;color:var(--rr-text);
+  padding:15px 16px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px}
+.acc>button .ar{margin-left:auto;transition:.2s;color:var(--rr-muted)}
+.acc.open>button .ar{transform:rotate(90deg)}
+.acc .body{display:none;padding:2px 18px 18px;border-top:1px solid var(--rr-border)}
+.acc.open .body{display:block}
+.acc .body h4{margin:16px 0 6px;color:var(--rr-accent);font-size:13.5px}
+.acc .body ul{margin:6px 0;padding-left:20px}
+.acc .body li{margin:4px 0}
+.note{background:rgba(245,166,35,.07);border-left:3px solid var(--rr-accent);padding:10px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:13px}
+.note.warn{background:rgba(224,62,54,.07);border-color:var(--rr-accent2)}
+.note.tip{background:rgba(47,208,198,.07);border-color:var(--rr-teal)}
+
+.route-step{display:flex;gap:13px;align-items:flex-start;padding:13px;border:1px solid var(--rr-border);
+  border-radius:12px;margin-bottom:9px;background:var(--rr-bg2)}
+.route-step .n{width:28px;height:28px;flex:0 0 auto;border-radius:8px;background:var(--rr-accent);color:#1a1205;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--rr-mono)}
+.route-step.done{opacity:.5}
+.route-step.done .n{background:var(--rr-green);color:#07240f}
+
+/* roulette */
+.rtable{display:grid;grid-template-columns:34px repeat(12,1fr);gap:4px;max-width:720px}
+.rcell{aspect-ratio:1/1.1;display:flex;align-items:center;justify-content:center;border-radius:6px;font-weight:700;
+  font-size:12.5px;font-family:var(--rr-mono);border:1px solid rgba(255,255,255,.07);cursor:default;min-height:30px}
+.rcell.red{background:#8e241f}.rcell.black{background:#20242e}.rcell.green{background:#1f6b3a}
+.rcell.zero{grid-row:span 3;background:#1f6b3a}
+.rcell.hl{outline:3px solid var(--rr-accent);outline-offset:-1px;box-shadow:0 0 14px rgba(245,166,35,.6);z-index:2}
+.rout{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:720px;margin-top:4px}
+.rbet{background:var(--rr-panel2);border:1px solid var(--rr-border);border-radius:6px;padding:8px;text-align:center;font-size:12px;font-weight:600}
+.rbet.hl{outline:3px solid var(--rr-accent);box-shadow:0 0 14px rgba(245,166,35,.5)}
+
+.kbd{font-family:var(--rr-mono);background:var(--rr-bg);border:1px solid var(--rr-border);border-radius:6px;padding:1px 6px;font-size:12px}
+.srv-life{height:7px;border-radius:999px;background:var(--rr-bg);overflow:hidden;border:1px solid var(--rr-border);min-width:90px}
+.srv-life>span{display:block;height:100%}
+footer{border-top:1px solid var(--rr-border);padding:22px 0;color:var(--rr-muted);font-size:12.5px;text-align:center}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--rr-panel);
+  border:1px solid var(--rr-accent);color:var(--rr-text);padding:11px 18px;border-radius:10px;box-shadow:var(--rr-shadow);
+  z-index:100;opacity:0;pointer-events:none;transition:.25s;font-size:13.5px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}
+.swatch{width:30px;height:30px;border-radius:8px;border:2px solid var(--rr-border);cursor:pointer}
+.swatch.on{border-color:#fff}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 48 48" fill="none"><rect x="3" y="3" width="42" height="42" rx="11" fill="#191c24" stroke="var(--rr-accent)" stroke-width="2"/><path d="M14 32V16h8a5 5 0 0 1 0 10h-8m8 0 6 6" stroke="var(--rr-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="17" r="3.4" fill="var(--rr-accent2)"/></svg>
+        <div>ROB <b>RUN</b> <span class="c">·</span> Command Center</div>
+      </div>
+      <div class="livepills" id="livepills">
+        <div class="pill"><span class="dot stale" id="liveDot"></span> <span id="livePlayers">players —</span></div>
+        <div class="pill" id="pillServers">servers —</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- views injected / defined below -->
+  <section class="view active" id="v-dashboard"></section>
+  <section class="view" id="v-guides"></section>
+  <section class="view" id="v-collections"></section>
+  <section class="view" id="v-cargo"></section>
+  <section class="view" id="v-planner"></section>
+  <section class="view" id="v-roulette"></section>
+  <section class="view" id="v-servers"></section>
+  <section class="view" id="v-settings"></section>
+</main>
+
+<footer class="wrap">
+  Rob Run Command Center · fan-made, unofficial · data cross-checked from community trackers (Early Access, verify in-game).
+  <span id="ftState"></span>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================= DATA ============================================================= */
+const FMT = n => (n<0?"-":"")+"$"+Math.abs(Math.round(n)).toLocaleString("en-US");
+const FMTk = n => n>=1000? "$"+(n/1000).toLocaleString("en-US",{maximumFractionDigits:1})+"k" : "$"+n;
+
+const COLLECTIONS = [
+ // tier, id, items, fence, crate
+ ["Basic","B1","Black Pirate Bottle, Severka Bottle, Happy Forester Bottle, Alcohol ×10",1440,50000],
+ ["Basic","B2","Spark Plugs, Car Headlight, DW-04, Car Parts ×10",1356,50000],
+ ["Basic","B3","Field Ration, Laser Rangefinder, Binoculars, Carabiner Set ×10",2116,50000],
+ ["Basic","B4","Gun Cleaning Kit, Gun Grease, Basic Gunpowder Kit, Weapon Parts ×10",1570,50000],
+ ["Basic","B5","SUGI Earrings, PEGIUET Watch, CHIPARDI Necklace, Costume Jewelry ×10",2548,50000],
+ ["Basic","B6","Vial With Supplements, Vial With Vaccine, Ophthalmoscope, Medications ×10",1126,50000],
+ ["Basic","B7","AIR-P Laptop, G-FLOW Smartphone, AIRHEADS Headphones, Electronics ×10",1266,50000],
+ ["Additional","A1","Fine Wine Bottle, Diamond Breeze Bottle, Omega Bottle, Alcohol ×10",1458,50000],
+ ["Additional","A2","Cheap Car Stereo, Affordable Dashcam, Hanging Dice, Car Parts ×10",1380,50000],
+ ["Additional","A3","Camping Stove, Snap-Snap Lighter, Steel Carabiner, Carabiner Set ×10",1494,50000],
+ ["Additional","A4","Gyroscope, Modern Compass, Imperial Collectible Knife, Weapon Parts ×10",1840,50000],
+ ["Additional","A5","MAFFI Earrings, ALON GIA Ring, ALON GIA Necklace, Costume Jewelry ×10",2578,50000],
+ ["Additional","A6","Thermometer, Vial With Illegal Drug, Burex Condoms, Medications ×10",1230,50000],
+ ["Additional","A7","Key-Ten-Do Console, MS MIC Headphones, D-MAX Smartphone, Electronics ×10",1506,50000],
+ ["Special","S1","CollectiToy #3 Figure, Old Huba Cigars, Mystic Card Chronicles Deck",13326,150000],
+ ["Special","S2","Eclipse Bottle, PENARAI Watch, REFIER Necklace",15528,150000],
+ ["Special","S3","Cyber Collectible Knife, Standard Gunpowder Kit, Reinforced Carabiner",13228,150000],
+ ["Special","S4","Steering Wheel, Dashcam, HUBRID Laptop",15316,150000],
+ ["Special","S5","Deity Statue, Vial With Liquid, Glucometer",11406,150000],
+ ["Special","S6","ZTX Console, DS MAX Headphones, MAFFI Ring",17974,150000],
+ ["Special","S7","DIGITAL SOUL Comic Book, LACROCAS Perfume, Zipit Condoms",11282,150000],
+ ["Special","S8","Deity Statue, Car Perfume, Racer Keychain  ⭐ cheapest Special",9060,150000],
+ ["Special","S9","Old Pocket Bottle ×4, Premium Multitool, RedOlive Lighter ×2",27632,150000],
+ ["Special","S10","Professional Gun Cleaning Kit, Professional Gun Grease, Ballistic Chronograph",10104,150000],
+ ["Unique","U1","Nightfall Collectible Knife, SkyDragon Lighter, DUCHEE Perfume  ⭐ cheapest Unique",68830,500000],
+ ["Unique","U2","PD STATION Laptop, Pit Bull Bobblehead, PRIDE Ring",84592,500000],
+ ["Unique","U3","High-precision Stove, Joker's Choice Deck, Refined Gunpowder Kit",75460,500000],
+ ["Unique","U4","Premium Car Compressor, Tuver Phone, Modern Tactical Binoculars",77660,500000],
+ ["Unique","U5","Krystal Authority Bottle, POLEX Watch, Playgirl Condoms",79762,500000],
+ ["Unique","U6","Beat Head Headphones, Tactical Carabiner, Drone Controller",82806,500000],
+ ["Unique","U7","MASK Comic Book, PENARAI Necklace, Royal Motors Emblem",77390,500000],
+ ["Unique","U8","OPALINE Magazine, AMINA Earrings, Cosmetic Ampule",91282,500000],
+ ["Unique","U9","Dental Loupes, Synthetic Gun Grease, Collectible Multitool",87464,500000],
+ ["Unique","U10","CollectiToy x TA, Premium Dashcam, Eason McKinley Card",77732,500000],
+].map(c=>({tier:c[0],id:c[1],items:c[2],fence:c[3],crate:c[4],profit:c[4]-c[3]}));
+
+const ROULETTE = [
+ ["Straight",1,35],["Split",2,17],["Street",3,11],["Basket",3,11],["Corner",4,8],
+ ["Top Line",4,8],["Six Line",6,5],["Dozen",12,2],["Column",12,2],
+ ["Low / High",18,1],["Red / Black",18,1],["Odd / Even",18,1],
+].map(b=>({name:b[0],nums:b[1],pays:b[2],win:b[1]/37}));
+const POCKETS=37, EDGE=0.027, CAP=200000, ROUND_S=43;
+const RED_NUMS=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+
+// Shipment / progression planner nodes (DAG). cost=unlock, buy/sell optional. uncertain flagged.
+const NODES = [
+ {id:"dp9",   name:"DP-9 Pistol",        cat:"Combat",  cost:0,     buy:300,  sell:0,     pre:[], note:"Free unlock — starter sidearm.", loop:false},
+ {id:"larmor",name:"Light Body Armor",   cat:"Combat",  cost:3000,  buy:1600, sell:0,     pre:[], note:"Survivability for runs.", loop:false, approx:true},
+ {id:"cam",   name:"Action Camera loop", cat:"Money",   cost:20000, buy:15000,sell:35000, pre:["dp9"], note:"Core solo earner (~+$20k each). Pre-notoriety figures — verify.", loop:true, approx:true},
+ {id:"kl545", name:"KL-545 Rifle",       cat:"Combat",  cost:25000, buy:6000, sell:0,     pre:["dp9"], note:"First real combat step.", loop:false, approx:true},
+ {id:"plot2", name:"District II Land Plot", cat:"Land", cost:40000, buy:0,    sell:0,     pre:[], note:"Needs Black Market documents. Gate to building.", loop:false},
+ {id:"ctable",name:"Collection Table",   cat:"Economy", cost:6000,  buy:0,    sell:0,     pre:["plot2"], note:"Pack sets → crates to sell.", loop:false},
+ {id:"cwb",   name:"Cargo Workbench",    cat:"Economy", cost:6000,  buy:0,    sell:0,     pre:["plot2"], note:"Open cargo yourself for more value.", loop:false},
+ {id:"launder",name:"Laundering Desk + Banknote Counter",cat:"Economy",cost:12000,buy:0,sell:0,pre:["plot2"], note:"Convert dirty cash to bank.", loop:false},
+ {id:"cadd",  name:"Additional Collection", cat:"Economy", cost:13600, buy:0, sell:0, pre:["ctable"], note:"Unlocks 7 Additional sets ($50k crates).", loop:false},
+ {id:"grow",  name:"Grow Room (+ Grow Table)", cat:"Passive", cost:56000, buy:0, sell:0, pre:["plot2"], note:"Weed farm → Harvest Packages, passive income.", loop:false, approx:true},
+ {id:"cspec", name:"Special Collection", cat:"Economy", cost:40000, buy:0, sell:0, pre:["cadd"], note:"Unlocks 10 Special sets ($150k crates).", loop:false},
+ {id:"chem",  name:"Chemical Laboratory", cat:"Passive", cost:44000, buy:0, sell:0, pre:["plot2"], note:"Crystal production chain.", loop:false},
+ {id:"plot3", name:"District III Land Plot", cat:"Land", cost:320000, buy:0, sell:0, pre:["plot2"], note:"Higher-tier plot (Black Market docs III).", loop:false, approx:true},
+ {id:"cuniq", name:"Unique Collection",  cat:"Economy", cost:100000, buy:0, sell:0, pre:["cspec"], note:"Unlocks 10 Unique sets ($500k crates).", loop:false},
+];
+
+const BARTERS = [
+ ["Drill (bank vault)","1 filled Action Camera + 2 filled USB Hacking Tools + $50,000","Only way to get the main-vault Drill."],
+ ["Police Station ID Card","Evidence (or 20 Evidence at the station)","For the armory."],
+ ["Looty Bay Bank ID Card","Deposit Box Keys (+ Evidence)","Pair with the Drill for the vault."],
+ ["Glass Cutter","3 Code Tablets","Glass-protected displays."],
+ ["Epic Decoder ⚠️","3 Uncommon Decoders + $10,000, or 1 filled Epic Action Camera","May have been removed Nov 17 — verify."],
+ ["Legendary Electronic Fuse","1 Epic Electronic Fuse + $250,000","Top-tier base defense."],
+ ["Lieutenant's Badge","15 Sergeant's Badges","Rank/role item."],
+ ["Eviction Right","50 Epic Decoders","Territory / eviction."],
+];
+
+const CARGO = [
+ ["Open","none — be in criminal mode","loose loot, unlocked drawers/cabinets, open rooms","Loraine Hills cottages & mansions · store shelves & back rooms · dumpsters/street containers","green"],
+ ["Lockpick","Lockpick (Black Market, silent)","doors, containers, car trunks","Jewelry stores & Downtown Electronics · locked doors/lockers citywide · car trunks (never store your own loot there)","teal"],
+ ["Room / Safe Key","the specific Key (random loot)","its one matching room or safe","Loraine Hills: Room Key 7 → S cottage · Keycard 3 → NE cottage basement · Safe Key 7 → Noble's Mansion · Keycard 6 → Art Gallery vault · Keycard 1 → Secret Warehouse","blue"],
+ ["Mini Drill","Mini Drill (Shipments, needs L2 settlement)","safes (incl. keyed rooms, bank deposit safes)","Any safe behind a keyed room; shop/mansion safes; bank deposit safes (~3 drills). One safe can hold up to 10 Decoders.","purple"],
+ ["Drill","Drill (barter only)","Looty Bay Bank main vault","The big vault — Drill + Bank ID Card. Aim for a gold bar (~$52k).","gold"],
+ ["Decoder","Decoder (looted/upgraded)","other players' base buildings","PvP/raid content — not a civilian farm.","red"],
+];
+
+const GUIDES = [
+ {t:"🧭 Beginner — your first wipe",h:[
+   ["What Rob Run is",["Multiplayer crime sandbox — every cop and criminal is a real player.","7-day server lifetime (servers close ~7 days after they open, new ones open daily at 01:00).","Loop: steal cargo/loot → launder cash → build a base → bigger heists."]],
+   ["First hour",["Stay a civilian, scout quietly, grab OPEN loot in Loraine Hills.","Buy a Lockpick early — silent, opens doors/containers/trunks.","Don't carry everything: bank/launder often; death drops your bag."]],
+ ]},
+ {t:"⚡ Solo playbook",h:[
+   ["Why solo pays",["Solo gets a Notoriety head start → best per-item payout (see Notoriety).","Dec 10 2026: solo in Mixed Mode starts at Notoriety 5 (Fence +50%, Smuggler +25%)."]],
+   ["Core loop",["Cheap combat (DP-9) → money-loop item (Action Camera) → land → production.","Farm collection items, pack crates at the Collection Table, sell to the Smuggler.","Avoid fights you don't need; abandon a run the moment a player shows."]],
+ ]},
+ {t:"👥 Crew (duo / trio)",h:[
+   ["Trade-offs",["Duo gets a reduced Notoriety head start (~L2); trio gets none — so a crew's edge is firepower & coverage, not payout.","Split roles: one scouts/drives, others loot; regroup to sell as a batch."]],
+   ["When grouping wins",["Bank vault & defended targets, holding a sale point, base raids/defense.","Share a base: pooled storage & workbenches, clan alarm pings the whole crew."]],
+ ]},
+ {t:"📈 Progression & stages",h:[
+   ["Early",["Open loot + lockpick jewelry/electronics; buy Lockpick; unlock DP-9.","Get the Action Camera money-loop going; stay alive."]],
+   ["Mid",["Secure a District II plot (needs Black Market docs) → Collection Table + Cargo Workbench + Laundering.","Unlock Additional/Special collection tiers; start passive income (Grow Room / Chem Lab)."]],
+   ["Late",["Unique collections ($500k crates), bank vault (Drill + ID cards), District III, clan raids."]],
+ ]},
+ {t:"🔓 Cargo & lockpicking",h:[
+   ["Easy targets",["Jewelry stores & Downtown Electronics: lockpick in, kill cameras, grab, leave.","Loraine Hills is the open-loot standout — low commitment, easy to bail."]],
+   ["Golden rule",["Hold back collection items — never sell set pieces to the Fence.","Cargo boxes/safes → Smuggler, or open at a base workbench for more (but it's stealable)."]],
+ ]},
+ {t:"🗝️ Key runs",h:[
+   ["The plan",["Keys are random loot; a found key reveals its lock on your map.","A Room Key opens the room only — carry Mini Drills for the safe inside.","Separate key types; bank Deposit Box Keys toward the Bank ID Card barter."]],
+ ]},
+ {t:"💸 Selling safely",h:[
+   ["Where",["Loose loot → Fence. Cargo boxes/crates → Smuggler.","Sell in Mixed Mode to keep your Notoriety bonus (Solo Mode turns it off)."]],
+   ["How",["Prefer one bigger batch per visit (better bonus) but watch exposure at camped sale points.","Only gamble/risk laundered money you can afford to lose."]],
+ ]},
+ {t:"🕵️ Scouting & survival",h:[
+   ["Do",["Move as a civilian, watch the encounter feed / patrols, pick empty servers for farming.","Keep an escape route and a half-full bag you can afford to lose."]],
+   ["Don't",["Don't carry your whole haul; don't store loot in a car trunk; don't fight geared players for low loot."]],
+ ]},
+ {t:"🏦 Looty Bay bank vault",h:[
+   ["Need",["Drill (barter: filled Action Camera + 2 filled USB Hacking Tools + $50k) + Looty Bay Bank ID Card.","Deposit safes take ~3 Mini Drills each; main vault takes the Drill."]],
+   ["Prize",["High-value — aim for a gold bar (~$52,000) and deposit-box loot."]],
+ ]},
+ {t:"🎰 Lenny's barters (Suspicious Door)",h:[
+   ["Where",["Saloon back corridor, east side, past Lenny's bar — press E on \"Barter\".","Converts looted items + cash into gear you can't buy."]],
+   ["See the Cargo tab's barter table for every recipe.",[]],
+ ]},
+];
+
+// Offline snapshot (replaced by live data when the launcher/proxy is online)
+const SNAPSHOT = {
+  players:448583, fetchedAt:1797191149000,
+  regions:[{id:"eu",name:"Europe",count:365,nextScheduledTs:1797267600000},
+           {id:"na",name:"North America",count:122,nextScheduledTs:1797210000000}],
+  types:[{name:"First-timers",count:365},{name:"Veterans",count:81}],
+};
+const SERVER_LIFE_MS = 7*24*3600*1000; // ~7 days (confirmed from closed-server data)
+
+const THEME_KEYS=[
+ ["--rr-accent","Money gold"],["--rr-accent2","Crime red"],["--rr-bg","Background"],
+ ["--rr-panel","Panels"],["--rr-text","Text"],["--rr-teal","Teal"],
+];
+const PRESETS={
+ "Heist Gold":{"--rr-accent":"#f5a623","--rr-accent2":"#e03e36","--rr-bg":"#0e0f13","--rr-panel":"#191c24","--rr-text":"#e7e9ee","--rr-teal":"#2fd0c6"},
+ "Neon Night":{"--rr-accent":"#2fd0c6","--rr-accent2":"#ff4d9d","--rr-bg":"#0b0d17","--rr-panel":"#141829","--rr-text":"#e8ecff","--rr-teal":"#7c5cff"},
+ "Desert Dusk":{"--rr-accent":"#ffb347","--rr-accent2":"#c0392b","--rr-bg":"#14100c","--rr-panel":"#201913","--rr-text":"#f3e9dd","--rr-teal":"#e08e45"},
+ "Police Blue":{"--rr-accent":"#4ea8ff","--rr-accent2":"#e03e36","--rr-bg":"#0a0e16","--rr-panel":"#141b28","--rr-text":"#e7edf7","--rr-teal":"#39c26b"},
+ "Carbon":{"--rr-accent":"#d7dbe3","--rr-accent2":"#ff5a4d","--rr-bg":"#0c0c0e","--rr-panel":"#17181c","--rr-text":"#eef0f3","--rr-teal":"#67e8a0"},
+};
+
+/* ============================================================= STATE ============================================================= */
+const LS="robrun_cc_v1";
+const DEFAULT_STATE={collections:{},planner:{done:{},want:{},mode:"roi"},roulette:{stack:50000,risk:"balanced",goal:"double",target:100000},
+  wipe:{startTs:null,region:"eu"},theme:{},settings:{}};
+let state=load();
+function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&typeof s==="object")return deepMerge(structuredClone(DEFAULT_STATE),s);}catch(e){}return structuredClone(DEFAULT_STATE);}
+function deepMerge(a,b){for(const k in b){if(b[k]&&typeof b[k]==="object"&&!Array.isArray(b[k])){a[k]=deepMerge(a[k]||{},b[k]);}else{a[k]=b[k];}}return a;}
+function save(){localStorage.setItem(LS,JSON.stringify(state));}
+let LIVE=null; // populated by fetchServers()
+
+/* ============================================================= HELPERS ============================================================= */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function tierBadge(t){const m={Basic:"b-basic",Additional:"b-add",Special:"b-special",Unique:"b-unique"};return `<span class="badge ${m[t]}">${t}</span>`;}
+
+/* ============================================================= TABS ============================================================= */
+const TABS=[["dashboard","Dashboard"],["guides","Guides"],["collections","Collections"],["cargo","Cargo"],
+  ["planner","Shipment Planner"],["roulette","Roulette"],["servers","Servers & Wipe"],["settings","Settings"]];
+function buildTabs(){const n=$("#tabs");TABS.forEach(([id,label])=>{const b=el("button",null,label);b.dataset.v=id;b.onclick=()=>show(id);n.appendChild(b);});}
+function show(id){
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.v===id));
+  document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("active",s.id==="v-"+id));
+  const r={dashboard:renderDashboard,guides:renderGuides,collections:renderCollections,cargo:renderCargo,
+    planner:renderPlanner,roulette:renderRoulette,servers:renderServers,settings:renderSettings}[id];
+  if(r)r();
+  window.scrollTo({top:0,behavior:"smooth"});
+  location.hash=id;
+}
+
+/* ============================================================= DASHBOARD ============================================================= */
+function collStats(){
+  let packed=0,profit=0,planned=0;
+  COLLECTIONS.forEach(c=>{const st=state.collections[c.id];if(st==="done"){packed++;profit+=c.profit;}else if(st==="plan"){planned++;}});
+  return {packed,profit,planned,total:COLLECTIONS.length};
+}
+function plannerStats(){const done=Object.values(state.planner.done).filter(Boolean).length;return {done,total:NODES.length};}
+function renderDashboard(){
+  const v=$("#v-dashboard");const cs=collStats();const ps=plannerStats();
+  const players=(LIVE&&LIVE.players)||SNAPSHOT.players;
+  const srvTotal=LIVE?LIVE.regions.reduce((a,r)=>a+r.count,0):SNAPSHOT.regions.reduce((a,r)=>a+r.count,0);
+  v.innerHTML=`
+   <h1 class="page">Command Center</h1>
+   <p class="sub">Your Rob Run control panel — live state, progress, planners. Everything saves to this device automatically.</p>
+   <div class="grid cols-4">
+     <div class="card tile"><span class="k">Live players</span><span class="v accent num">${players.toLocaleString()}</span><span class="muted" style="font-size:12px">${LIVE?"live":"snapshot"}</span></div>
+     <div class="card tile"><span class="k">Open servers</span><span class="v num">${srvTotal}</span><span class="muted" style="font-size:12px">${LIVE?LIVE.regions.map(r=>r.id.toUpperCase()+" "+r.count).join(" · "):"EU 365 · NA 122"}</span></div>
+     <div class="card tile"><span class="k">Collections packed</span><span class="v green num">${cs.packed}/${cs.total}</span><span class="muted" style="font-size:12px">${cs.planned} planned</span></div>
+     <div class="card tile"><span class="k">Crate profit booked</span><span class="v gold num sm">${FMT(cs.profit)}</span><span class="muted" style="font-size:12px">from packed sets</span></div>
+   </div>
+
+   <div class="grid cols-2" style="margin-top:16px">
+     <div class="card">
+       <h3>🧱 Progression</h3>
+       <div class="row" style="justify-content:space-between"><span class="muted">Shipment / build nodes done</span><b class="num">${ps.done}/${ps.total}</b></div>
+       <div class="progbar" style="margin:9px 0 4px"><span style="width:${Math.round(ps.done/ps.total*100)}%"></span></div>
+       <div class="row" style="margin-top:12px"><button class="btn sm" onclick="show('planner')">Open planner →</button><button class="btn ghost sm" onclick="show('collections')">Collections →</button></div>
+     </div>
+     <div class="card" id="dashWipe"><h3>⏳ Server wipe timer</h3><div id="dashWipeBody" class="muted">Loading…</div>
+       <div class="row" style="margin-top:10px"><button class="btn ghost sm" onclick="show('servers')">Servers & wipe →</button></div></div>
+   </div>
+
+   <div class="grid cols-3" style="margin-top:16px">
+     <div class="card"><h3>🎰 Quick roulette call</h3><div id="dashRoul" class="muted">—</div><button class="btn ghost sm" style="margin-top:10px" onclick="show('roulette')">Open planner →</button></div>
+     <div class="card"><h3>💎 Best crates</h3>
+       <div class="row" style="justify-content:space-between"><span class="muted">Cheapest Special</span><b>S8 <span class="gold num">+${(140940).toLocaleString()}</span></b></div>
+       <div class="row" style="justify-content:space-between;margin-top:6px"><span class="muted">Cheapest Unique</span><b>U1 <span class="gold num">+${(431170).toLocaleString()}</span></b></div>
+       <div class="row" style="justify-content:space-between;margin-top:6px"><span class="muted">Fastest money</span><b>any Basic <span class="green">~34–44×</span></b></div>
+       <button class="btn ghost sm" style="margin-top:10px" onclick="show('collections')">All 34 sets →</button></div>
+     <div class="card"><h3>📚 Jump to a guide</h3><div class="row">
+       <button class="btn ghost sm" onclick="show('guides')">Beginner</button>
+       <button class="btn ghost sm" onclick="show('guides')">Solo</button>
+       <button class="btn ghost sm" onclick="show('cargo')">Cargo access</button></div>
+       <div class="note" style="margin-top:12px">Tip: set your colours in <a onclick="show('settings')" style="cursor:pointer">Settings</a>.</div></div>
+   </div>`;
+  renderWipeInto("dashWipeBody");
+  // quick roulette
+  const rec=recommendRoulette(state.roulette.stack,state.roulette.risk,state.roulette.goal,state.roulette.target);
+  $("#dashRoul").innerHTML=`<b>${rec.bet.name}</b> · win <b class="green num">${(rec.bet.win*100).toFixed(1)}%</b><br><span class="muted">Bet ${FMT(rec.stake)} of ${FMT(state.roulette.stack)}</span>`;
+}
+
+/* ============================================================= GUIDES ============================================================= */
+function renderGuides(){
+  const v=$("#v-guides");
+  v.innerHTML=`<h1 class="page">Guides</h1><p class="sub">Condensed, cross-checked strategy. Tap a topic to expand.</p>
+    <div class="note warn">Early Access — figures (payouts, bonuses, prices) drift between patches. Verify anything precise in the in-game Codex.</div>
+    <div id="accs"></div>`;
+  const wrap=$("#accs");
+  GUIDES.forEach((g,i)=>{
+    const a=el("div","acc"+(i===0?" open":""));
+    const bodyH=g.h.map(([head,items])=>`<h4>${esc(head)}</h4>${items.length?"<ul>"+items.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":""}`).join("");
+    a.innerHTML=`<button><span>${g.t}</span><span class="ar">▸</span></button><div class="body">${bodyH}</div>`;
+    a.querySelector("button").onclick=()=>a.classList.toggle("open");
+    wrap.appendChild(a);
+  });
+}
+
+/* ============================================================= COLLECTIONS ============================================================= */
+function cycleColl(id){const cur=state.collections[id]||"none";const nxt={none:"plan",plan:"done",done:"none"}[cur];if(nxt==="none")delete state.collections[id];else state.collections[id]=nxt;save();renderCollections();updateLivePills();}
+function renderCollections(){
+  const v=$("#v-collections");const cs=collStats();
+  const tiers=["Basic","Additional","Special","Unique"];
+  const crateOf={Basic:50000,Additional:50000,Special:150000,Unique:500000};
+  let html=`<h1 class="page">Collections</h1><p class="sub">All 34 sets. Click a row to cycle <b class="muted">none → plan → packed</b>. Packed profit is booked to your dashboard.</p>
+   <div class="grid cols-4">
+     <div class="card tile"><span class="k">Packed</span><span class="v green num">${cs.packed}</span></div>
+     <div class="card tile"><span class="k">Planned</span><span class="v num">${cs.planned}</span></div>
+     <div class="card tile"><span class="k">Profit booked</span><span class="v gold num sm">${FMT(cs.profit)}</span></div>
+     <div class="card tile"><span class="k">If all packed</span><span class="v num sm">${FMT(COLLECTIONS.reduce((a,c)=>a+c.profit,0))}</span></div>
+   </div>
+   <div class="note tip">Golden rule: hold back set pieces — never sell collection items to the Fence. Pack at the Collection Table → sell crate to the Smuggler.</div>`;
+  tiers.forEach(t=>{
+    const list=COLLECTIONS.filter(c=>c.tier===t);
+    html+=`<h2 class="sec"><span class="bar"></span>${tierBadge(t)} ${t} — crate ${FMT(crateOf[t])}</h2><div class="grid">`;
+    list.forEach(c=>{
+      const st=state.collections[c.id]||"none";
+      html+=`<div class="chk ${st==="done"?"done":""}" onclick="cycleColl('${c.id}')">
+        <input type="checkbox" ${st==="done"?"checked":""} onclick="event.stopPropagation();cycleColl('${c.id}')">
+        <div class="t"><div class="nm">${c.id} ${st==="plan"?'<span class="badge b-add">PLAN</span>':''} ${st==="done"?'<span class="badge b-uncommon">PACKED</span>':''}</div>
+        <div class="meta">${esc(c.items)}</div></div>
+        <div style="text-align:right"><div class="gold num">+${c.profit.toLocaleString()}</div><div class="meta">fence ${FMT(c.fence)}</div></div>
+      </div>`;
+    });
+    html+="</div>";
+  });
+  v.innerHTML=html;
+}
+
+/* ============================================================= CARGO ============================================================= */
+function renderCargo(){
+  const v=$("#v-cargo");
+  let acc=`<h1 class="page">Cargo & Access</h1><p class="sub">What opens what, by tool — and where to find each kind.</p>`;
+  acc+=`<div class="grid">`;
+  CARGO.forEach(c=>{
+    acc+=`<div class="card"><h3><span class="badge b-${c[4]==='gold'?'legend':c[4]==='green'?'uncommon':c[4]==='red'?'exotic':c[4]==='purple'?'epic':c[4]==='blue'?'add':'special'}">${c[0]}</span></h3>
+      <div class="row" style="justify-content:space-between"><span class="muted">Tool / method</span><b>${esc(c[1])}</b></div>
+      <div class="row" style="justify-content:space-between;margin-top:4px"><span class="muted">Opens</span><b>${esc(c[2])}</b></div>
+      <div class="meta" style="color:var(--rr-muted);margin-top:9px;font-size:13px">${esc(c[3])}</div></div>`;
+  });
+  acc+="</div>";
+  acc+=`<h2 class="sec"><span class="bar"></span>🎰 Lenny's barters (Suspicious Door)</h2>
+    <div class="card" style="padding:4px 4px"><table><thead><tr><th>You get</th><th>You give</th><th>Notes</th></tr></thead><tbody>`;
+  BARTERS.forEach(b=>{acc+=`<tr><td><b>${esc(b[0])}</b></td><td>${esc(b[1])}</td><td class="muted">${esc(b[2])}</td></tr>`;});
+  acc+=`</tbody></table></div>
+    <div class="note warn">Barter recipes are patch-sensitive and sources disagree (8–9 trades); the decoder trade may have been removed Nov 17. Verify at the door.</div>`;
+  v.innerHTML=acc;
+}
+
+/* ============================================================= SHIPMENT PLANNER ============================================================= */
+function optimalRoute(wantSet,mode){
+  // expand wanted set with prerequisites
+  const need=new Set();
+  const byId=Object.fromEntries(NODES.map(n=>[n.id,n]));
+  function add(id){if(need.has(id))return;need.add(id);byId[id].pre.forEach(add);}
+  wantSet.forEach(add);
+  const chosen=NODES.filter(n=>need.has(n.id));
+  // topological + greedy by score
+  const done=new Set();const order=[];
+  const scoreOf=n=>{
+    if(mode==="roi"){
+      // money loop & cheap combat first, then land, then economy, then passive
+      let s=0;
+      if(n.loop)s+=1000;
+      if(n.cat==="Combat")s+=400;
+      if(n.cat==="Land")s+=300;
+      if(n.cat==="Economy")s+=200;
+      if(n.cat==="Passive")s+=120;
+      s-= (n.cost/1000); // prefer cheaper within a group
+      return s;
+    } else { // fastest = cheapest unlockable first
+      return -n.cost;
+    }
+  };
+  let guard=0;
+  while(order.length<chosen.length && guard++<200){
+    const avail=chosen.filter(n=>!done.has(n.id)&&n.pre.every(p=>done.has(p)));
+    if(!avail.length)break;
+    avail.sort((a,b)=>scoreOf(b)-scoreOf(a));
+    const pick=avail[0];order.push(pick);done.add(pick.id);
+  }
+  return order;
+}
+function toggleWant(id){state.planner.want[id]=!state.planner.want[id];if(!state.planner.want[id])delete state.planner.want[id];save();renderPlanner();}
+function toggleDone(id){state.planner.done[id]=!state.planner.done[id];if(!state.planner.done[id])delete state.planner.done[id];save();renderPlanner();}
+function setMode(m){state.planner.mode=m;save();renderPlanner();}
+function selectAllNodes(on){NODES.forEach(n=>{if(on)state.planner.want[n.id]=true;else delete state.planner.want[n.id];});save();renderPlanner();}
+function renderPlanner(){
+  const v=$("#v-planner");
+  const want=new Set(Object.keys(state.planner.want).filter(k=>state.planner.want[k]));
+  const mode=state.planner.mode||"roi";
+  const route=want.size?optimalRoute(want,mode):[];
+  let cum=0;
+  const steps=route.map((n,i)=>{const d=!!state.planner.done[n.id];cum+=n.cost;
+    const extra=n.loop?`<span class="green">loop +${FMT(n.sell-n.buy)}/ea</span>`:(n.buy?`rebuy ${FMT(n.buy)}`:"");
+    return `<div class="route-step ${d?'done':''}">
+      <div class="n">${i+1}</div>
+      <div style="flex:1">
+        <div class="row" style="justify-content:space-between">
+          <b>${esc(n.name)} ${n.approx?'<span class="badge b-common">approx</span>':''}</b>
+          <span class="num gold">${n.cost?FMT(n.cost):"free"}</span>
+        </div>
+        <div class="meta muted" style="font-size:12.5px;margin-top:2px">${esc(n.cat)} · ${esc(n.note)} ${extra?' · '+extra:''}</div>
+        <div class="meta muted" style="font-size:12px;margin-top:3px">cumulative unlock cost: <b class="num">${FMT(cum)}</b></div>
+      </div>
+      <label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" ${d?'checked':''} onclick="toggleDone('${n.id}')"> done</label>
+    </div>`;
+  }).join("");
+  const totalCost=route.reduce((a,n)=>a+n.cost,0);
+  const loopNode=route.find(n=>n.loop);
+  v.innerHTML=`<h1 class="page">Shipment & Progression Planner</h1>
+    <p class="sub">Tick the unlocks/builds you want. The planner adds any prerequisites and sorts them into an optimal route.</p>
+    <div class="row" style="margin-bottom:14px">
+      <span class="muted">Optimise for:</span>
+      <button class="btn ${mode==='roi'?'':'ghost'} sm" onclick="setMode('roi')">💰 Best ROI</button>
+      <button class="btn ${mode==='fastest'?'':'ghost'} sm" onclick="setMode('fastest')">⚡ Fastest / cheapest</button>
+      <span style="margin-left:auto"></span>
+      <button class="btn ghost sm" onclick="selectAllNodes(true)">Select all</button>
+      <button class="btn ghost sm" onclick="selectAllNodes(false)">Clear</button>
+      <button class="btn danger sm" onclick="resetPlanner()">Reset plan</button>
+    </div>
+    <div class="grid cols-2">
+      <div class="card"><h3>🎯 Pick your goals</h3><div class="grid" style="gap:8px">
+        ${NODES.map(n=>{const on=want.has(n.id);return `<div class="chk ${on?'done':''}" onclick="toggleWant('${n.id}')">
+          <input type="checkbox" ${on?'checked':''} onclick="event.stopPropagation();toggleWant('${n.id}')">
+          <div class="t"><div class="nm">${esc(n.name)}</div><div class="meta">${esc(n.cat)} · unlock ${n.cost?FMT(n.cost):'free'}</div></div></div>`;}).join("")}
+      </div></div>
+      <div class="card"><h3>🗺️ Optimal route ${route.length?`<span class="badge b-add">${route.length} steps</span>`:''}</h3>
+        ${route.length?`<div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <span class="muted">Total unlock cost</span><b class="gold num">${FMT(totalCost)}</b></div>
+          ${loopNode?`<div class="note tip">Money engine in route: <b>${esc(loopNode.name)}</b> ~+${FMT(loopNode.sell-loopNode.buy)} per cycle — fund the rest with it.</div>`:''}
+          ${steps}`:`<div class="muted">Pick one or more goals on the left to generate your route.</div>`}
+      </div>
+    </div>
+    <div class="note">Shipment trees reset on wipe and vary by patch; costs marked <span class="badge b-common">approx</span> are best-effort. Treat this as a prioritiser, not exact in-game prices.</div>`;
+}
+
+/* ============================================================= ROULETTE ============================================================= */
+function recommendRoulette(stack,risk,goal,target){
+  stack=Math.max(1,+stack||0);
+  const byName=n=>ROULETTE.find(b=>b.name===n);
+  let bet,stake,plan,rationale;
+  if(goal==="double"){
+    bet=byName("Red / Black");
+    stake=Math.min(stack,CAP);
+    rationale="To double a stack, one even-money full-stack bet is mathematically the best single shot — you pay the 2.7% edge only once.";
+  } else {
+    // target amount
+    if(risk==="safe"){bet=byName("Red / Black");}
+    else if(risk==="balanced"){bet=byName("Dozen");}
+    else if(risk==="risky"){bet=byName("Corner");}
+    else {bet=byName("Straight");}
+    stake=Math.min(stack, risk==="safe"?Math.round(stack*0.25): risk==="balanced"?Math.round(stack*0.4): risk==="risky"?Math.round(stack*0.3):Math.round(stack*0.1));
+    stake=Math.min(Math.max(stake,1),CAP);
+    rationale={
+      safe:"Lowest volatility: even-money bets hit ~48.6% — closest to a coin flip, slowest to bust.",
+      balanced:"Dozen/Column (2:1) pay more with a still-reasonable 32.4% hit — a middle path.",
+      risky:"Corner (8:1) covers 4 numbers at 10.8% — bigger swings, decent coverage.",
+      allin:"Straight-up (35:1) is max payout at 2.7% — jackpot-or-bust."
+    }[risk];
+  }
+  const ret=stake*(bet.pays+1);
+  const net=stake*bet.pays;
+  const ev=-EDGE*stake;
+  return {bet,stake,ret,net,ev,rationale,
+    doubleChance:byName("Red / Black").win};
+}
+function rouletteTable(hlName){
+  // highlight mapping
+  const hl=new Set();
+  if(hlName==="Red / Black")RED_NUMS.forEach(n=>hl.add(n));
+  // build 3-row grid (standard layout)
+  let cells="";
+  cells+=`<div class="rcell zero green">0</div>`;
+  const rows=[[3,6,9,12,15,18,21,24,27,30,33,36],[2,5,8,11,14,17,20,23,26,29,32,35],[1,4,7,10,13,16,19,22,25,28,31,34]];
+  // grid fills row by row but zero spans 3 rows in col1; we place using source order:
+  let grid="";
+  for(let r=0;r<3;r++){for(let c=0;c<12;c++){const num=rows[r][c];const red=RED_NUMS.includes(num);
+    grid+=`<div class="rcell ${red?'red':'black'} ${hl.has(num)?'hl':''}">${num}</div>`;}}
+  const outer=[["1st 12","Dozen"],["2nd 12","Dozen"],["3rd 12","Dozen"],["1-18","Low / High"],["Even","Odd / Even"],["Red","Red / Black"],["Black","Red / Black"],["Odd","Odd / Even"],["19-36","Low / High"]];
+  return `<div class="rtable">${cells}${grid}</div>
+    <div class="rout">${outer.map(o=>`<div class="rbet ${hlName===o[1]||(hlName==='Dozen'&&o[1]==='Dozen')?'hl':''}">${o[0]}</div>`).join("")}</div>`;
+}
+function sampleSequence(rec,stack,goal,target){
+  const steps=[];const b=rec.bet;
+  if(goal==="double"){
+    steps.push(`Place <b>${FMT(rec.stake)}</b> on <b>${b.name}</b> (even money).`);
+    steps.push(`If it hits (<b class="green">${(b.win*100).toFixed(1)}%</b>) → stack becomes <b class="gold">${FMT(rec.stake*2)}</b>. Walk away.`);
+    steps.push(`If it misses → stop. Don't chase (the $200k cap breaks Martingale).`);
+  } else {
+    const hits=Math.ceil(Math.log(Math.max(target/stack,1.01))/Math.log(1+b.pays*0.5))||1;
+    steps.push(`Target <b>${FMT(target)}</b> from <b>${FMT(stack)}</b> using <b>${b.name}</b> (${b.pays}:1, win ${(b.win*100).toFixed(1)}%).`);
+    steps.push(`Bet ~<b>${FMT(rec.stake)}</b> per spin; a win returns <b class="green">${FMT(rec.ret)}</b> (net +${FMT(rec.net)}).`);
+    steps.push(`Set a hard stop (e.g. ${Math.min(hits+2,8)} spins) and bank on the first big hit. Each spin's expected value is <b class="red">${FMT(rec.ev)}</b>.`);
+  }
+  return steps;
+}
+function renderRoulette(){
+  const v=$("#v-roulette");const R=state.roulette;
+  const rec=recommendRoulette(R.stack,R.risk,R.goal,R.target);
+  const seq=sampleSequence(rec,+R.stack,R.goal,+R.target);
+  v.innerHTML=`<h1 class="page">Roulette Planner</h1>
+    <p class="sub">Lenny's Motel wheel: single-zero, 37 pockets, <b>2.7% house edge</b> on every bet. No system beats the house — this picks the bet that best fits your goal.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>⚙️ Your situation</h3>
+        <div class="grid" style="gap:12px">
+          <label class="fld">Chip stack ($)<input type="number" id="rStack" value="${+R.stack}" min="1" step="1000"></label>
+          <label class="fld">Risk appetite
+            <select id="rRisk">
+              <option value="safe" ${R.risk==='safe'?'selected':''}>Safe — survive longest</option>
+              <option value="balanced" ${R.risk==='balanced'?'selected':''}>Balanced</option>
+              <option value="risky" ${R.risk==='risky'?'selected':''}>Risky — bigger swings</option>
+              <option value="allin" ${R.risk==='allin'?'selected':''}>All-in — jackpot or bust</option>
+            </select></label>
+          <label class="fld">Goal
+            <select id="rGoal">
+              <option value="double" ${R.goal==='double'?'selected':''}>Double my stack (best odds)</option>
+              <option value="target" ${R.goal==='target'?'selected':''}>Hit a target amount</option>
+            </select></label>
+          <label class="fld" id="rTargetWrap" style="${R.goal==='target'?'':'display:none'}">Target ($)<input type="number" id="rTarget" value="${+R.target}" min="1" step="1000"></label>
+        </div>
+        <button class="btn" style="margin-top:14px;width:100%" onclick="applyRoulette()">Recommend a play</button>
+        <button class="btn ghost sm" style="margin-top:8px;width:100%" onclick="resetRoulette()">Reset roulette plan</button>
+      </div>
+      <div class="card"><h3>✅ Recommended play</h3>
+        <div class="row" style="gap:18px;align-items:flex-start">
+          <div class="tile"><span class="k">Bet</span><span class="v accent sm">${rec.bet.name}</span></div>
+          <div class="tile"><span class="k">Win chance</span><span class="v green sm num">${(rec.bet.win*100).toFixed(2)}%</span></div>
+          <div class="tile"><span class="k">Pays</span><span class="v sm num">${rec.bet.pays}:1</span></div>
+        </div>
+        <div class="row" style="gap:18px;margin-top:10px">
+          <div class="tile"><span class="k">Stake</span><span class="v sm num gold">${FMT(rec.stake)}</span></div>
+          <div class="tile"><span class="k">If it hits</span><span class="v sm num green">${FMT(rec.ret)}</span></div>
+          <div class="tile"><span class="k">Avg / spin (edge)</span><span class="v sm num red">${FMT(rec.ev)}</span></div>
+        </div>
+        <div class="note tip" style="margin-top:12px">${rec.rationale}</div>
+        <h4 style="margin:14px 0 6px;color:var(--rr-accent);font-size:13.5px">Sample play</h4>
+        <ol style="margin:0;padding-left:20px;font-size:13.5px">${seq.map(s=>"<li style='margin:4px 0'>"+s+"</li>").join("")}</ol>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="bar"></span>Table — recommended bet highlighted</h2>
+    <div class="card">${rouletteTable(rec.bet.name)}</div>
+
+    <h2 class="sec"><span class="bar"></span>Every bet — odds & payouts</h2>
+    <div class="card" style="padding:4px"><table><thead><tr><th>Bet</th><th class="r">Numbers</th><th class="r">Pays</th><th class="r">Win %</th><th class="r">$1,000 returns</th></tr></thead><tbody>
+      ${ROULETTE.map(b=>`<tr><td>${b.name}</td><td class="r">${b.nums}</td><td class="r">${b.pays}:1</td><td class="r">${(b.win*100).toFixed(2)}%</td><td class="r">${FMT(1000*(b.pays+1))}</td></tr>`).join("")}
+    </tbody></table></div>
+    <div class="note warn">Table cap: <b>$200,000 per position</b>. One round ≈ 43s. The 2.7% edge applies identically to every bet — treat roulette as entertainment, not income.</div>`;
+  $("#rGoal").addEventListener("change",e=>{$("#rTargetWrap").style.display=e.target.value==="target"?"":"none";});
+}
+function applyRoulette(){
+  state.roulette.stack=+$("#rStack").value||1;
+  state.roulette.risk=$("#rRisk").value;
+  state.roulette.goal=$("#rGoal").value;
+  state.roulette.target=+$("#rTarget").value||100000;
+  save();renderRoulette();toast("Play updated");
+}
+
+/* ============================================================= SERVERS & WIPE ============================================================= */
+function nextDailyScheduled(){
+  if(LIVE&&LIVE.regions){const r=LIVE.regions.find(x=>x.id===(state.wipe.region||"eu"))||LIVE.regions[0];if(r&&r.nextScheduledTs)return r.nextScheduledTs;}
+  const s=SNAPSHOT.regions.find(x=>x.id===(state.wipe.region||"eu"))||SNAPSHOT.regions[0];
+  return s?s.nextScheduledTs:null;
+}
+function dur(ms){if(ms<0)ms=0;const d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000),s=Math.floor(ms%60000/1000);
+  return (d?d+"d ":"")+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");}
+function renderWipeInto(elId){
+  const box=document.getElementById(elId);if(!box)return;
+  const now=Date.now();
+  let html="";
+  if(state.wipe.startTs){
+    const close=+state.wipe.startTs+SERVER_LIFE_MS;const left=close-now;const pct=Math.max(0,Math.min(100,(1-left/SERVER_LIFE_MS)*100));
+    html+=`<div class="row" style="justify-content:space-between"><span class="muted">Your server closes in</span><b class="num ${left<86400000?'red':'accent'}">${dur(left)}</b></div>
+      <div class="progbar" style="margin:8px 0"><span style="width:${pct.toFixed(1)}%"></span></div>
+      <div class="meta muted" style="font-size:12px">Server lifetime ≈ 7 days from open · closes ${new Date(close).toLocaleString()}</div>`;
+  } else {
+    html+=`<div class="muted" style="font-size:13px">No server tracked yet. Set when yours opened in <b>Servers &amp; Wipe</b> (or pick one from the live list).</div>`;
+  }
+  const nx=nextDailyScheduled();
+  if(nx)html+=`<div class="row" style="justify-content:space-between;margin-top:10px"><span class="muted">Next new servers (${(state.wipe.region||'eu').toUpperCase()})</span><b class="num teal">${dur(nx-now)}</b></div>`;
+  box.innerHTML=html;
+}
+function setWipeFromAge(){
+  const h=parseFloat($("#wAgeH").value);if(isNaN(h)||h<0){toast("Enter hours since the server opened");return;}
+  state.wipe.startTs=Date.now()-h*3600000;save();renderServers();toast("Wipe timer set");
+}
+function setWipeFromServer(startTs){state.wipe.startTs=startTs;save();renderServers();toast("Tracking that server");}
+function setRegion(r){state.wipe.region=r;save();renderServers();}
+function renderServers(){
+  const v=$("#v-servers");
+  const srcLabel=LIVE?(LIVE._src==="proxy"?"live (launcher proxy)":"live"):"offline snapshot";
+  const regions=LIVE?LIVE.regions:SNAPSHOT.regions;
+  const players=(LIVE&&LIVE.players)||SNAPSHOT.players;
+  let serverRows="";
+  if(LIVE&&LIVE.servers&&LIVE.servers.length){
+    serverRows=LIVE.servers.slice(0,40).map(s=>{
+      const age=Date.now()-s.startTs;const close=s.startTs+SERVER_LIFE_MS;const left=close-Date.now();const pct=Math.max(0,Math.min(100,age/SERVER_LIFE_MS*100));
+      const col=left<86400000?"var(--rr-accent2)":left<3*86400000?"var(--rr-accent)":"var(--rr-green)";
+      return `<tr><td class="num">${s.id}</td><td>${esc(s.name)}${s.scheduled?' <span class="badge b-add">sched</span>':''}</td>
+        <td>${dur(age)} old</td>
+        <td><div class="srv-life"><span style="width:${pct.toFixed(0)}%;background:${col}"></span></div></td>
+        <td class="r ${left<86400000?'red':''}">${dur(left)}</td>
+        <td class="r"><button class="btn ghost sm" onclick="setWipeFromServer(${s.startTs})">track</button></td></tr>`;
+    }).join("");
+  }
+  v.innerHTML=`<h1 class="page">Servers & Wipe Timer</h1>
+    <p class="sub">Each Rob Run server runs ~7 days, then closes; new ones open daily. <span class="pill" style="display:inline-flex"><span class="dot ${LIVE?'':'stale'}"></span> ${srcLabel}</span></p>
+    <div class="grid cols-3">
+      <div class="card tile"><span class="k">Live players</span><span class="v accent num">${players.toLocaleString()}</span></div>
+      ${regions.map(r=>`<div class="card tile"><span class="k">${esc(r.name)} servers</span><span class="v num">${r.count}</span></div>`).join("")}
+    </div>
+
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="card"><h3>⏳ Your wipe timer</h3><div id="wipeBody"></div>
+        <h4 style="margin:14px 0 6px;color:var(--rr-accent);font-size:13px">Set it manually</h4>
+        <div class="row"><label class="fld" style="flex:1">Hours since your server opened<input type="number" id="wAgeH" placeholder="e.g. 18" step="0.5" min="0"></label>
+          <button class="btn sm" style="align-self:flex-end" onclick="setWipeFromAge()">Set</button></div>
+        <div class="row" style="margin-top:10px"><span class="muted">Region for daily-reset timer:</span>
+          ${["eu","na"].map(r=>`<button class="btn ${ (state.wipe.region||'eu')===r?'':'ghost'} sm" onclick="setRegion('${r}')">${r.toUpperCase()}</button>`).join("")}
+          <button class="btn danger sm" style="margin-left:auto" onclick="resetWipe()">Reset timer</button></div>
+      </div>
+      <div class="card"><h3>📡 Live server lookup</h3>
+        ${LIVE?'':'<div class="note warn" style="margin-top:0">Live data needs the <b>launcher</b> (or online access). Running from a plain file, the browser blocks the cross-site request — showing the bundled snapshot. Start <span class="kbd">Launch Rob&nbsp;Run&nbsp;Dashboard.bat</span> for a live, auto-refreshing list.</div>'}
+        <div class="row"><button class="btn sm" onclick="fetchServers(true)">↻ Refresh</button>
+          <a class="btn ghost sm" href="https://metaforge.app/rob-run/servers" target="_blank" rel="noopener">Open live site ↗</a></div>
+        ${serverRows?`<div style="max-height:360px;overflow:auto;margin-top:10px"><table><thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Life</th><th class="r">Closes in</th><th></th></tr></thead><tbody>${serverRows}</tbody></table></div>`:'<div class="muted" style="margin-top:10px">No live list loaded.</div>'}
+      </div>
+    </div>
+    <div class="note">Live data courtesy of MetaForge's public endpoint (see credits). Snapshot captured ~Dec 2026; counts drift constantly.</div>`;
+  renderWipeInto("wipeBody");
+}
+
+/* ============================================================= SETTINGS ============================================================= */
+function applyTheme(){
+  const root=document.documentElement;
+  THEME_KEYS.forEach(([k])=>{const val=state.theme[k];if(val)root.style.setProperty(k,val);});
+}
+function setThemeVar(k,val){state.theme[k]=val;save();applyTheme();}
+function applyPreset(name){const p=PRESETS[name];if(!p)return;state.theme=Object.assign({},p);save();applyTheme();renderSettings();toast("Theme: "+name);}
+function renderSettings(){
+  const v=$("#v-settings");
+  v.innerHTML=`<h1 class="page">Settings</h1><p class="sub">Make it yours — colours save to this device. Reset controls live here too.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>🎨 Theme presets</h3><div class="swatches">
+        ${Object.keys(PRESETS).map(n=>`<button class="btn ghost sm" onclick="applyPreset('${n}')">${n}</button>`).join("")}
+      </div>
+      <h4 style="margin:16px 0 8px;color:var(--rr-accent);font-size:13px">Custom colours</h4>
+      <div class="grid" style="gap:10px">
+        ${THEME_KEYS.map(([k,label])=>{const cur=getComputedStyle(document.documentElement).getPropertyValue(k).trim();return `<label class="row" style="justify-content:space-between"><span class="muted">${label}</span><input type="color" value="${toHex(cur)}" oninput="setThemeVar('${k}',this.value)"></label>`;}).join("")}
+      </div>
+      <button class="btn ghost sm" style="margin-top:12px" onclick="resetTheme()">Reset colours</button>
+      </div>
+      <div class="card"><h3>💾 Data & resets</h3>
+        <p class="muted" style="font-size:13px">Everything you track (collections, plan, roulette, timer, colours) is stored only in this browser.</p>
+        <div class="row" style="margin-top:8px">
+          <button class="btn ghost sm" onclick="exportData()">Export backup</button>
+          <button class="btn ghost sm" onclick="document.getElementById('importFile').click()">Import backup</button>
+          <input type="file" id="importFile" class="hidden" accept="application/json" onchange="importData(this)">
+        </div>
+        <h4 style="margin:18px 0 8px;color:var(--rr-accent2);font-size:13px">Danger zone</h4>
+        <div class="grid" style="gap:9px">
+          <button class="btn ghost sm" onclick="resetPlanner()">Reset shipment plan</button>
+          <button class="btn ghost sm" onclick="resetCollections()">Reset collection progress</button>
+          <button class="btn ghost sm" onclick="resetRoulette()">Reset roulette plan</button>
+          <button class="btn ghost sm" onclick="resetWipe()">Reset wipe timer</button>
+          <button class="btn danger" onclick="resetAll()">⟲ Reset EVERYTHING</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>ℹ️ About & credits</h3>
+      <p style="font-size:13.5px">Fan-made, unofficial companion for <b>Rob Run</b> (Kefir). Data cross-checked from community trackers; live server/player data from MetaForge's public endpoint. Game is in Early Access — verify precise figures in-game.</p>
+      <p class="muted" style="font-size:12.5px">Credits: MetaForge · robrun.pro · robrunstatus.com · lootybay.eu · robruncompanion.com · timesaver.gg · robrunwiki.net — full list in the project README.</p>
+    </div>`;
+}
+function toHex(c){c=c.trim();if(c.startsWith("#"))return c.length===4?"#"+[...c.slice(1)].map(x=>x+x).join(""):c;
+  const m=c.match(/rgba?\(([^)]+)\)/);if(m){const p=m[1].split(",").map(x=>parseInt(x));return "#"+p.slice(0,3).map(x=>x.toString(16).padStart(2,"0")).join("");}return "#000000";}
+
+/* ============================================================= RESETS ============================================================= */
+function resetPlanner(){if(!confirm("Reset the shipment plan (goals + done)?"))return;state.planner={done:{},want:{},mode:state.planner.mode||"roi"};save();renderPlanner();updateLivePills();toast("Plan reset");}
+function resetCollections(){if(!confirm("Clear all collection progress?"))return;state.collections={};save();renderCollections();updateLivePills();toast("Collections reset");}
+function resetRoulette(){state.roulette=structuredClone(DEFAULT_STATE.roulette);save();renderRoulette();toast("Roulette plan reset");}
+function resetWipe(){state.wipe={startTs:null,region:state.wipe.region||"eu"};save();renderServers();toast("Wipe timer reset");}
+function resetTheme(){state.theme={};save();document.documentElement.removeAttribute("style");applyTheme();renderSettings();toast("Colours reset");}
+function resetAll(){if(!confirm("Reset EVERYTHING — collections, plan, roulette, timer, and colours? This cannot be undone."))return;
+  state=structuredClone(DEFAULT_STATE);save();document.documentElement.removeAttribute("style");applyTheme();
+  const cur=location.hash.replace("#","")||"dashboard";show(cur);updateLivePills();toast("Everything reset");}
+
+/* ============================================================= EXPORT / IMPORT ============================================================= */
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a=el("a");a.href=URL.createObjectURL(blob);a.download="robrun-command-center-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup downloaded");}
+function importData(input){const f=input.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const data=JSON.parse(r.result);state=deepMerge(structuredClone(DEFAULT_STATE),data);save();applyTheme();show(location.hash.replace("#","")||"dashboard");toast("Backup imported");}catch(e){toast("Invalid backup file");}};r.readAsText(f);}
+
+/* ============================================================= LIVE DATA ============================================================= */
+async function fetchServers(manual){
+  const tryUrls=[
+    {u:"api/servers",src:"proxy"},                         // launcher proxy (same origin)
+    {u:"https://metaforge.app/api/rob-run/servers",src:"direct"} // works only if CORS-open
+  ];
+  for(const t of tryUrls){
+    try{
+      const r=await fetch(t.u,{cache:"no-store"});
+      if(!r.ok)continue;
+      const j=await r.json();
+      // players
+      let players=null;
+      try{const rp=await fetch(t.src==="proxy"?"api/players":"https://metaforge.app/api/rob-run/players",{cache:"no-store"});if(rp.ok){players=(await rp.json()).players;}}catch(e){}
+      LIVE={
+        _src:t.src,
+        players:players||SNAPSHOT.players,
+        regions:(j.regions||[]).map(x=>({id:x.id,name:x.name,count:x.count,nextScheduledTs:x.nextScheduledTs})),
+        servers:(j.region&&j.region.closed?[]:[]).concat(j.servers||[]),
+      };
+      if(!LIVE.regions.length)LIVE.regions=SNAPSHOT.regions;
+      updateLivePills();
+      if(document.querySelector("#v-servers.active"))renderServers();
+      if(document.querySelector("#v-dashboard.active"))renderDashboard();
+      if(manual)toast("Live data loaded ("+t.src+")");
+      return true;
+    }catch(e){/* try next */}
+  }
+  if(manual)toast("Live data unavailable — showing snapshot. Use the launcher for live data.");
+  return false;
+}
+function updateLivePills(){
+  const players=(LIVE&&LIVE.players)||SNAPSHOT.players;
+  const regions=LIVE?LIVE.regions:SNAPSHOT.regions;
+  $("#liveDot").className="dot"+(LIVE?"":" stale");
+  $("#livePlayers").innerHTML=`<b>${players.toLocaleString()}</b> players`;
+  $("#pillServers").innerHTML=regions.map(r=>`${r.id.toUpperCase()} <b>${r.count}</b>`).join(" · ");
+  $("#ftState").textContent = LIVE? " · live data on" : " · offline snapshot";
+}
+
+/* ============================================================= INIT ============================================================= */
+function init(){
+  applyTheme();
+  buildTabs();
+  updateLivePills();
+  const start=(location.hash.replace("#","")||"dashboard");
+  show(TABS.some(t=>t[0]===start)?start:"dashboard");
+  fetchServers(false);
+  // live clock for timers
+  setInterval(()=>{
+    if(document.querySelector("#v-servers.active"))renderWipeInto("wipeBody");
+    if(document.querySelector("#v-dashboard.active"))renderWipeInto("dashWipeBody");
+  },1000);
+  // periodic live refresh (every 3 min) when a proxy/live source worked
+  setInterval(()=>{if(LIVE)fetchServers(false);},180000);
+}
+// expose handlers used by inline onclick
+Object.assign(window,{show,cycleColl,toggleWant,toggleDone,setMode,selectAllNodes,applyRoulette,resetRoulette,
+  setWipeFromAge,setWipeFromServer,setRegion,fetchServers,applyPreset,setThemeVar,resetTheme,
+  resetPlanner,resetCollections,resetWipe,resetAll,exportData,importData});
+document.addEventListener("DOMContentLoaded",init);
+</script>
+</body>
+</html>
