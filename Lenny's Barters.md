@@ -40,4 +40,4 @@ An index of **every trade at the Suspicious Door** (the "Barter Door") in [[Lenn
 2. **Glass Cutter** if you're hitting glass targets (e.g. jewelry/gallery).
 3. **Decoder/Fuse/Badge** trades are late-game / PvP-focused.
 
-Related: [[Lenny's Motel Roulette]] · [[Cargo Locations]] · [[How to Rob the Bank Vault]] · [[Home]]
+Related: [[Lenny's Motel Roulette]] · [[Cargo Locations]] · [[Items Database]] · [[How to Rob the Bank Vault]] · [[Home]]

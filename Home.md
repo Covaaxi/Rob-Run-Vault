@@ -39,6 +39,7 @@ A map of content for everything in this vault. **Rob Run** is a multiplayer crim
 - [[Collections & Packing]] — how packing works, what to keep at base, crate profits
 - [[All 34 Collections]] — full item list + profit for every set
 - [[Collection Items by Rarity & Location]] — what to stockpile & where to farm it
+- [[Items Database]] — full 482-item DB: prices, rarity, categories (MetaForge)
 
 ## Places
 - [[Looty Bay]] — the signature bank robbery
