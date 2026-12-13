@@ -26,6 +26,19 @@ A pointer + summary for the full **Rob Run item database** on **MetaForge** — 
 
 > "Valuables" (231) is where almost all [[All 34 Collections|collection]] loot lives (jewellery, electronics, alcohol & tobacco, collectibles, gear).
 
+## Category deep-dives 📂
+Every DB category pulled into its own note (full item lists, rarity, prices):
+- [[DB - Valuables]] — all 231, grouped by sub-category + Exotic top-scores
+- [[DB - Weapons]] — 46 weapons by Mk tier
+- [[DB - Ammo & Grenades]] — 9 ammo/grenades
+- [[DB - Armor & Bags]] — 14 body armor & carry bags
+- [[DB - Medicine]] — 5 healing consumables
+- [[DB - Drugs]] — 13 production outputs (Harvest Packages etc.)
+- [[DB - Vehicles]] — 8 cars + helicopter
+- [[DB - Car Upgrades]] — 17 upgrades (engine/handling/trunk)
+- [[DB - Base Building]] — 81 base items (storage, defense, production, collections)
+- [[Keys & Tools]] — 58 keys/tools: price + what each opens
+
 ## Base-building & ops items worth knowing
 These tie into other notes:
 | Item | Slot / use | Tiers (sell $) | See |

@@ -42,6 +42,11 @@ A map of content for everything in this vault. **Rob Run** is a multiplayer crim
 - [[Items Database]] — full 482-item DB: prices, rarity, categories (MetaForge)
 - [[Keys & Tools]] — all 58 keys/tools: price + what each opens
 
+### DB category deep-dives 📂
+- [[DB - Valuables]] (231) · [[DB - Weapons]] (46) · [[DB - Base Building]] (81)
+- [[DB - Armor & Bags]] (14) · [[DB - Ammo & Grenades]] (9) · [[DB - Car Upgrades]] (17)
+- [[DB - Vehicles]] (8) · [[DB - Drugs]] (13) · [[DB - Medicine]] (5)
+
 ## Places
 - [[Looty Bay]] — the signature bank robbery
 - [[Looty Bay Map]] — 🗺️ districts, sale points, key targets
