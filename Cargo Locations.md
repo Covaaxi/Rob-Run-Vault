@@ -20,7 +20,7 @@ Where to find lootable cargo/containers, **sorted by how you open them**: open a
 | **Decoder** | **Decoder** (looted/upgraded, not shop-bought) | **other players' base buildings** |
 | **Glass Cutter** | from barter (3 Code Tablets) | glass-protected displays |
 
-→ Tools: get the Drill & ID Cards via [[Lenny's Barters]]; keys via [[Key Runs]].
+→ Tools: get the Drill & ID Cards via [[Lenny's Barters]]; keys via [[Key Runs]]. Full tool/key list with prices + what each opens → [[Keys & Tools]].
 
 ## 🟢 OPEN cargo (no tool — just be criminal)
 The easiest/safest to farm. **Loraine Hills** is the standout open-loot district:

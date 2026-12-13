@@ -9,6 +9,9 @@ A **key run** is a dedicated session where you farm **keys**, track which locks 
 > [!info] Patch-sensitive
 > Key counts and the color system differ between guides. Fan sources: robrunstatus, robrundb, robruncodex, robrunwiki. [[Sources]]
 
+> [!tip] Full authoritative list → [[Keys & Tools]]
+> Every key and what it opens, by building, with sell prices (from the MetaForge database) is indexed in [[Keys & Tools]].
+
 ## How keys work
 - **Keys are random loot** — found by chance in **safes, cabinets, desks and containers** across [[Looty Bay]]. **No shop sells them.**
 - There's **no fixed spawn** — searching **many containers** is the method.

@@ -36,6 +36,7 @@ Where the content in this vault came from. These are Steam plus community/aggreg
 - **Collections:** lootybay.eu, robruncompanion.com, robrunstatus.com/collection-table, robrun.pro, timesaver.gg, igamemag.com, u4n.com, robrunwiki.com, robrundb.wiki — *best trackers: robrunstatus.com/collection-table, robrun.pro/en/collections*
 - **Per-item rarity + drop locations:** **robrun.pro/en/items/<id>** (only site with a per-item "Where to find & how to get" field — buildings, districts, display counts; authoritative for item names), robrunstatus.com (rarity), timesaver.gg (shop prices)
 - **Full item database (prices/stats):** **metaforge.app/rob-run/database** (482 items, 5-rarity ladder incl. Exotic, categories, sell price & value-per-slot; no drop locations). Prices cross-checked against robrun.pro — consistent.
+- **Keys & Tools (full list + what each opens):** metaforge.app/rob-run/database/keys-tools (58 entries, by building, with sell prices) → indexed in [[Keys & Tools]].
 
 > [!note]
 > Compiled 2026-12-14 via web search. **These are fan/affiliate sites, not official** — they frequently disagree on exact numbers, and Rob Run is in Early Access with frequent rebalances (e.g. the **Dec 10, 2026** Solo Mode / Notoriety update). Figures (payouts, bonuses, prices, loot counts, player stats) reflect that snapshot and will drift. Verify anything precise against the in-game Codex or current patch notes.
