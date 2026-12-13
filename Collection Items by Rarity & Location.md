@@ -78,45 +78,67 @@ Loot-only, needed **×10 per Basic/Additional set** — the slow part of every $
 ---
 
 ## 🟣 EPIC — the 28 Special items (crate $150k)
-| Item | Set | Type | Where (confirmed) |
+| Item | Set | Type | Where (confirmed on robrun.pro) |
 |---|---|---|---|
-| **PENARAI Watch** | S2 | 🪟 display | Jewelry Store East (Downtown) ×6, Jewelry Store West (Sunny Beach) ×6, Grand Hotel ×5 |
+| **PENARAI Watch** | S2 | 🪟 display | Jewelry Store East (Downtown) ×6, West (Sunny Beach) ×6, Grand Hotel ×5 |
+| **MAFFI Ring** | S6 | 🪟 display | Jewelry Store East (Downtown) + West (Sunny Beach) |
 | **Deity Statue** | S5/S8 | 🪟 display | **Art Gallery** ×9 + loot |
-| **ZTX Console** | S6 | 🪟 display | Electronics Store (Downtown), Elite Cottage + Cottage (Loraine Hills) |
-| **Steering Wheel** | S4 | 🪟 loot | **Gas Station (Downtown)** only |
+| **ZTX Console** | S6 | 🪟 display | Electronics Store (Downtown) + Cottages/Elite Cottage (Loraine Hills) |
+| **DIGITAL SOUL Comic Book** | S7 | 🪟 display | Noble's Mansion + Cottages (Loraine Hills) |
+| **Zipit Condoms** | S7 | 🪟 display | Pharmacy East (Downtown) + West (Sunny Beach) |
+| **RedOlive Lighter** | S9 | 🪟 display | Reef Hotel + Seasons Hotel (Sunny Beach) |
+| **Mystic Card Chronicles Deck** | S1 | 🪟 display | Strip Club |
+| **Professional Gun Cleaning Kit** | S10 | 🪟 display | Gun Shop East (Downtown) + West (Sunny Beach) |
+| **Steering Wheel** | S4 | 🪟 loot | **Gas Station (Downtown)** |
 | **HUBRID Laptop** | S4 | 🛒 shop | Electronics Store, ~$48,270 |
 | **Cyber Collectible Knife** | S3 | 🎲 random | stashes |
 | **LACROCAS Perfume** | S7 | 🎲 random | stashes |
 
-- **Other Epics** (locations not individually fetched — same theme = same buildings): CollectiToy #3 Figure, Old Huba Cigars, Mystic Card Chronicles Deck, Eclipse Bottle, REFIER Necklace, Standard Gunpowder Kit, Reinforced Carabiner, Dashcam, Vial With Liquid, Glucometer, DS MAX Headphones, MAFFI Ring, DIGITAL SOUL Comic Book, Zipit Condoms, Car Perfume, Racer Keychain, Old Pocket Bottle, Premium Multitool, RedOlive Lighter, Professional Gun Cleaning Kit, Professional Gun Grease, Ballistic Chronograph.
-- **Theme → building:** watches/necklaces/rings → **jewelry stores + Grand Hotel**; consoles/laptops/headphones → **electronics stores (+ cottages)**; knives/gunpowder → **gun shops**; perfumes/condoms/vials → **pharmacy**; figures/statues/cards/comics → **Art Gallery, mansions, hotels**; car items → **Gas Station**; bottles → **bars/cafés/hotels**.
+- **Remaining Epics** (not yet pinned — building pages list only their top ~3–4 items, so these are on deeper loot tables **or** random stash; farm the themed building): CollectiToy #3 Figure, Old Huba Cigars, Eclipse Bottle, REFIER Necklace, Standard Gunpowder Kit, Reinforced Carabiner, Dashcam, Vial With Liquid, Glucometer, DS MAX Headphones, Car Perfume, Racer Keychain, Old Pocket Bottle, Premium Multitool, Professional Gun Grease, Ballistic Chronograph.
+- **Theme → building:** watches/necklaces/rings → **jewelry stores + Grand Hotel**; consoles/laptops/headphones → **electronics stores (+ cottages)**; knives/gunpowder → **gun shops**; perfumes/condoms/vials → **pharmacy**; figures/statues/cards/comics → **Art Gallery, mansions, hotels, Strip Club**; car items → **Gas Station**; bottles → **cafés/hotels/convenience**.
 
 ---
 
 ## 🟡 LEGENDARY — the 30 Unique items (crate $500k)
-| Item | Set | Type | Where (confirmed) |
+| Item | Set | Type | Where (confirmed on robrun.pro) |
 |---|---|---|---|
-| **POLEX Watch** | U5 | 🪟 display | Grand Hotel (Sunny Beach) ×5 + loot, Jewelry Store East (Downtown) ×6, Jewelry Store West (Sunny Beach) ×6 |
-| **PD STATION Laptop** | U2 | 🪟 display | Electronics Stores (Downtown + Sunny Beach) + loot, Noble's Mansion, Rusty Burgers Café, Ocean Breeze Café, Elite Cottage + Cottage (Loraine Hills) |
-| **Drone Controller** | U6 | 🪟 loot | Gun Shop East (Downtown), Gun Shop West (Sunny Beach) |
+| **POLEX Watch** | U5 | 🪟 display | Grand Hotel (Sunny Beach) ×5, Jewelry Store East (Downtown) ×6, West (Sunny Beach) ×6 |
+| **PRIDE Ring** | U2 | 🪟 display | **Grand Hotel** (Sunny Beach) |
+| **PENARAI Necklace** | U7 | 🪟 display | **Grand Hotel** (Sunny Beach) |
+| **AMINA Earrings** | U8 | 🪟 display | **Grand Hotel** + Jewelry Store East (Downtown) + West (Sunny Beach) |
+| **PD STATION Laptop** | U2 | 🪟 display | Electronics Stores (Downtown + Sunny Beach), Noble's Mansion, Rusty Burgers + Ocean Breeze Café, Cottages (Loraine Hills) |
+| **Drone Controller** | U6 | 🪟 loot | Gun Shop East (Downtown) + West (Sunny Beach) |
+| **Collectible Multitool** | U9 | 🪟 display | Equipment Store East (Downtown) + West (Sunny Beach) |
+| **Premium Car Compressor** | U4 | 🪟 display | **Gas Station (Downtown)** |
+| **Cosmetic Ampule** | U8 | 🪟 display | **Pharmacy West (Sunny Beach)** |
+| **OPALINE Magazine** | U8 | 🪟 display | Noble's Mansion + Cottages (Loraine Hills) |
 | **Nightfall Collectible Knife** | U1 | 🎲 random | safes, cupboards, deposit boxes, stashes |
 | **Royal Motors Emblem** | U7 | 🎲 random | stashes |
 
-- **Other Uniques** (not individually fetched — same theme = same buildings, but as the rarest tier expect lower display counts and more reliance on **safes/mansions/hotels/Art Gallery**): SkyDragon Lighter, DUCHEE Perfume, Pit Bull Bobblehead, PRIDE Ring, High-precision Stove, Joker's Choice Deck, Refined Gunpowder Kit, Premium Car Compressor, Tuver Phone, Modern Tactical Binoculars, Krystal Authority Bottle, Playgirl Condoms, Beat Head Headphones, Tactical Carabiner, MASK Comic Book, PENARAI Necklace, OPALINE Magazine, AMINA Earrings, Cosmetic Ampule, Dental Loupes, Synthetic Gun Grease, Collectible Multitool, CollectiToy x TA, Premium Dashcam, Eason McKinley Card.
+> [!tip] Grand Hotel is the Legendary jackpot
+> One building holds **POLEX Watch + PRIDE Ring + PENARAI Necklace + AMINA Earrings** on display — four $500k-crate pieces. Worth scouting hard (it has 5 cameras + 2 safes). → [[Scouting & Survival]]
+
+- **Remaining Uniques** (not yet pinned — rarest tier, so expect them on deeper loot tables **or** random stash; farm the themed building + safes/mansions/hotels/Art Gallery): SkyDragon Lighter, DUCHEE Perfume, Pit Bull Bobblehead, High-precision Stove, Joker's Choice Deck, Refined Gunpowder Kit, Tuver Phone, Modern Tactical Binoculars, Krystal Authority Bottle, Playgirl Condoms, Beat Head Headphones, Tactical Carabiner, MASK Comic Book, Synthetic Gun Grease, CollectiToy x TA, Premium Dashcam, Eason McKinley Card, Dental Loupes.
 
 ---
 
 ## 🗺️ Quick farm map — building → items
-| Building (district) | Commodity | Named items you'll see on display |
+> Buildings list only their **top ~3–4 display items** on robrun.pro, so each holds more than shown. Highest-value confirmed pieces listed first.
+
+| Building (district) | Commodity | Confirmed collection items (+ theme) |
 |---|---|---|
-| **Jewelry Store** E (Downtown) / W (Sunny Beach) + **Grand Hotel** | Costume Jewelry | PENARAI Watch, POLEX Watch, earrings, necklaces, rings |
-| **Electronics Store** (Downtown / Sunny Beach) | Electronics | ZTX Console, PD STATION Laptop, HUBRID Laptop, headphones, smartphones |
-| **Gun Shop** E (Downtown) / W (Sunny Beach) + armory | Weapon Parts | Drone Controller, knives, gunpowder kits, chronograph |
-| **Equipment Store** (W/E) | Carabiner Set | rations, rangefinders, binoculars, stoves, lighters, carabiners |
-| **Pharmacy** (Sunny Beach / Downtown) | Medications | vials, ophthalmoscope, thermometer, condoms, glucometer |
-| **Gas Station** (Downtown) + garages | Car Parts | Cheap Car Stereo, Steering Wheel, headlights, spark plugs, dashcams |
-| **Convenience / cafés / hotels / Strip Club** | Alcohol | Happy Forester / Diamond Breeze & all bottles |
-| **Art Gallery / mansions / Elite Cottages (Loraine Hills)** | — | Deity Statue, figures, high-tier displays, cross-theme spillover |
+| **Grand Hotel** (Sunny Beach) ⭐ | — | **POLEX Watch, PRIDE Ring, PENARAI Necklace, AMINA Earrings** (4× Legendary!), PENARAI Watch |
+| **Jewelry Store** E (Downtown) / W (Sunny Beach) | Costume Jewelry | AMINA Earrings, PENARAI Watch ×6, MAFFI Ring + necklaces/rings |
+| **Electronics Store** E (Downtown) / W (Sunny Beach) | Electronics | PD STATION Laptop, ZTX Console, HUBRID Laptop + headphones/phones |
+| **Gun Shop** E (Downtown) / W (Sunny Beach) + armory | Weapon Parts | Drone Controller, Professional Gun Cleaning Kit + gunpowder/knives |
+| **Equipment Store** E/W | Carabiner Set | Collectible Multitool + rations/binoculars/stoves/carabiners |
+| **Pharmacy** E (Downtown) / W (Sunny Beach) | Medications | Cosmetic Ampule (W), Zipit Condoms + vials/thermometer |
+| **Gas Station** (Downtown) | Car Parts | Premium Car Compressor, Steering Wheel, Cheap Car Stereo + headlights |
+| **Art Gallery** (Large Business) | — | Deity Statue ×9 + statues/paintings (Epic/Legendary dense) |
+| **Noble's Mansion + Cottages/Elite Cottages** (Loraine Hills) | — | OPALINE Magazine, DIGITAL SOUL Comic, PD STATION Laptop, bottles |
+| **Reef + Seasons Hotel** (Sunny Beach) | — | RedOlive Lighter + collectibles |
+| **Strip Club** | Alcohol | Mystic Card Chronicles Deck + bottles |
+| **Convenience / Ocean Breeze + Rusty Burgers Café** | Alcohol | Happy Forester, Diamond Breeze + all bottles |
 
 ## 📦 Stockpiling plan
 1. **Unlock the Collection Table early** so the **🔍 marker** shows — then **never sell a 🔍 item to the Fence**. → [[Collections & Packing]]
