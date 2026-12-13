@@ -6,8 +6,8 @@ tags: [reference, index, economy, data]
 
 Every collection item sorted by **rarity** and **where to get it**, so you can stockpile the right things at base and keep packing [[Collections & Packing|crates]]. Pairs with [[All 34 Collections]] (the set recipes).
 
-> [!info] Locations confirmed from robrun.pro per-item pages
-> **robrun.pro** publishes a "Where to find & how to get" field per item — real buildings, districts, and display counts. **Rarity** cross-checked with robrunstatus.com. **Shop-buy** prices from timesaver.gg. Data ~Nov–Dec 2026, Early Access — verify in game. [[Sources]]
+> [!info] Every item pinned — confirmed from robrun.pro per-item pages
+> **All 34 sets' items are now individually classified** as 🪟 a display building (with district + counts) or 🎲 random stash. Source: robrun.pro's per-item "Where to find & how to get" field. **Rarity** cross-checked with robrunstatus.com; **shop-buy** prices from timesaver.gg. Data ~Nov–Dec 2026, Early Access — verify in game. [[Sources]]
 
 ## How items drop — TWO types
 This is the key to farming efficiently:
@@ -91,11 +91,17 @@ Loot-only, needed **×10 per Basic/Additional set** — the slow part of every $
 | **Professional Gun Cleaning Kit** | S10 | 🪟 display | Gun Shop East (Downtown) + West (Sunny Beach) |
 | **Steering Wheel** | S4 | 🪟 loot | **Gas Station (Downtown)** |
 | **HUBRID Laptop** | S4 | 🛒 shop | Electronics Store, ~$48,270 |
+| **REFIER Necklace** | S2 | 🪟 display | Jewelry Store East (Downtown) ×8 + West (Sunny Beach) ×8, Grand Hotel ×2 |
+| **Old Huba Cigars** | S1 | 🪟 display | Reef Hotel + Seasons Hotel (Sunny Beach) ×3 |
+| **DS MAX Headphones** | S6 | 🪟 display | Rusty Burgers + Ocean Breeze Café, Cottages (Loraine Hills) |
+| **Eclipse Bottle** | S2 | 🪟 display | all bottle spots † |
+| **Old Pocket Bottle** | S9 | 🪟 display | all bottle spots † |
 | **Cyber Collectible Knife** | S3 | 🎲 random | stashes |
 | **LACROCAS Perfume** | S7 | 🎲 random | stashes |
 
-- **Remaining Epics** (not yet pinned — building pages list only their top ~3–4 items, so these are on deeper loot tables **or** random stash; farm the themed building): CollectiToy #3 Figure, Old Huba Cigars, Eclipse Bottle, REFIER Necklace, Standard Gunpowder Kit, Reinforced Carabiner, Dashcam, Vial With Liquid, Glucometer, DS MAX Headphones, Car Perfume, Racer Keychain, Old Pocket Bottle, Premium Multitool, Professional Gun Grease, Ballistic Chronograph.
-- **Theme → building:** watches/necklaces/rings → **jewelry stores + Grand Hotel**; consoles/laptops/headphones → **electronics stores (+ cottages)**; knives/gunpowder → **gun shops**; perfumes/condoms/vials → **pharmacy**; figures/statues/cards/comics → **Art Gallery, mansions, hotels, Strip Club**; car items → **Gas Station**; bottles → **cafés/hotels/convenience**.
+† **bottle spots** = the 13 display buildings: Convenience Stores (Downtown ×3 + ×2, Sunny Beach ×3), Grand Hotel ×3, Ocean Breeze Café ×3, Rusty Burgers Café, Gas Station, Reef Hotel, Noble's Mansion ×2 + Cottages/Elite Cottage (Loraine Hills).
+
+- **🎲 Random-stash Epics (11)** — no fixed building; search safes/cupboards/deposit boxes ([[Key Runs]]): CollectiToy #3 Figure, Standard Gunpowder Kit, Reinforced Carabiner, Dashcam, Vial With Liquid, Glucometer, Car Perfume, Racer Keychain, Premium Multitool, Professional Gun Grease, Ballistic Chronograph.
 
 ---
 
@@ -112,13 +118,16 @@ Loot-only, needed **×10 per Basic/Additional set** — the slow part of every $
 | **Premium Car Compressor** | U4 | 🪟 display | **Gas Station (Downtown)** |
 | **Cosmetic Ampule** | U8 | 🪟 display | **Pharmacy West (Sunny Beach)** |
 | **OPALINE Magazine** | U8 | 🪟 display | Noble's Mansion + Cottages (Loraine Hills) |
+| **Tuver Phone** | U4 | 🪟 display | Electronics Store West (Sunny Beach) ×13 + East (Downtown) ×3, Ocean Breeze + Rusty Burgers Café ×3, Reef Hotel ×2, Cottages (Loraine Hills), Art Gallery |
+| **Krystal Authority Bottle** | U5 | 🪟 display | all bottle spots † (see Epic) |
+| **Beat Head Headphones** | U6 | 🪟 display | Rusty Burgers + Ocean Breeze Café, Cottages (Loraine Hills) |
 | **Nightfall Collectible Knife** | U1 | 🎲 random | safes, cupboards, deposit boxes, stashes |
 | **Royal Motors Emblem** | U7 | 🎲 random | stashes |
 
 > [!tip] Grand Hotel is the Legendary jackpot
 > One building holds **POLEX Watch + PRIDE Ring + PENARAI Necklace + AMINA Earrings** on display — four $500k-crate pieces. Worth scouting hard (it has 5 cameras + 2 safes). → [[Scouting & Survival]]
 
-- **Remaining Uniques** (not yet pinned — rarest tier, so expect them on deeper loot tables **or** random stash; farm the themed building + safes/mansions/hotels/Art Gallery): SkyDragon Lighter, DUCHEE Perfume, Pit Bull Bobblehead, High-precision Stove, Joker's Choice Deck, Refined Gunpowder Kit, Tuver Phone, Modern Tactical Binoculars, Krystal Authority Bottle, Playgirl Condoms, Beat Head Headphones, Tactical Carabiner, MASK Comic Book, Synthetic Gun Grease, CollectiToy x TA, Premium Dashcam, Eason McKinley Card, Dental Loupes.
+- **🎲 Random-stash Uniques (15)** — no fixed building; search safes/cupboards/deposit boxes ([[Key Runs]]): SkyDragon Lighter, DUCHEE Perfume, Pit Bull Bobblehead, High-precision Stove, Joker's Choice Deck, Refined Gunpowder Kit, Modern Tactical Binoculars, Playgirl Condoms, Tactical Carabiner, MASK Comic Book, Synthetic Gun Grease, CollectiToy x TA, Premium Dashcam, Eason McKinley Card, Dental Loupes.
 
 ---
 
