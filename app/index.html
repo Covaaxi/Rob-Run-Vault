@@ -166,6 +166,65 @@ footer{border-top:1px solid var(--rr-border);padding:22px 0;color:var(--rr-muted
 .swatch{width:30px;height:30px;border-radius:8px;border:2px solid var(--rr-border);cursor:pointer}
 .swatch.on{border-color:#fff}
 .hidden{display:none!important}
+
+/* item thumbnails + images */
+.thumb{position:relative;flex:0 0 auto;border-radius:9px;overflow:hidden;background:var(--rr-bg);
+  border:1px solid var(--rr-border);display:flex;align-items:center;justify-content:center}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;
+  font-family:var(--rr-mono);color:#0c0c0c;font-size:.9em;text-align:center;line-height:1;padding:2px}
+.thumb img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;display:block}
+.thumb img.gone{display:none}
+.r1{--rc:#c6ccd8}.r2{--rc:#6ee29b}.r3{--rc:#9fccff}.r4{--rc:#c6a3ff}.r5{--rc:#ffcf7a}.r6{--rc:#ff8d86}
+.thumb.rar{border-color:var(--rc)}
+.thumb.rar .ph{background:var(--rc)}
+
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px}
+.icard{background:var(--rr-bg2);border:1px solid var(--rr-border);border-radius:12px;padding:11px;cursor:pointer;
+  transition:.14s;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.icard:hover{border-color:var(--rr-accent);transform:translateY(-2px)}
+.icard .thumb{width:72px;height:72px}
+.icard .nm{font-weight:600;font-size:12.5px;line-height:1.25}
+.icard .pr{font-family:var(--rr-mono);font-size:12px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters input,.filters select{min-width:120px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,6,9,.72);backdrop-filter:blur(3px);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.modal .box{background:linear-gradient(180deg,var(--rr-panel),var(--rr-bg2));border:1px solid var(--rr-border);
+  border-radius:16px;max-width:520px;width:100%;max-height:88vh;overflow:auto;box-shadow:var(--rr-shadow)}
+.modal .hd{display:flex;gap:14px;padding:18px;border-bottom:1px solid var(--rr-border);align-items:center}
+.modal .hd .thumb{width:84px;height:84px}
+.modal .bd{padding:18px}
+.modal .x{margin-left:auto;background:transparent;border:0;color:var(--rr-muted);font-size:24px;cursor:pointer;line-height:1}
+.statrow{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rr-border);font-size:13px}
+
+/* shipment tree */
+.treewrap{position:relative;border:1px solid var(--rr-border);border-radius:14px;overflow:hidden;background:
+  radial-gradient(900px 500px at 50% 0%, rgba(245,166,35,.05), transparent 60%),var(--rr-bg);height:620px;touch-action:none}
+.treewrap svg{width:100%;height:100%;display:block;cursor:grab}
+.treewrap svg.drag{cursor:grabbing}
+.tctrl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.tctrl button{width:38px;height:38px;border-radius:9px;border:1px solid var(--rr-border);background:var(--rr-panel);
+  color:var(--rr-text);font-size:18px;font-weight:700;cursor:pointer}
+.tctrl button:hover{border-color:var(--rr-accent);color:var(--rr-accent)}
+.tlegend{position:absolute;left:12px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap;z-index:5;
+  background:rgba(14,15,19,.75);border:1px solid var(--rr-border);border-radius:10px;padding:7px 11px;font-size:11.5px}
+.tlegend span{display:flex;align-items:center;gap:5px;color:var(--rr-muted)}
+.tlegend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.tnode rect{fill:var(--rr-panel);stroke-width:2.5}
+.tnode:hover rect{fill:var(--rr-panel2)}
+.tnode text{fill:var(--rr-text);font-family:var(--rr-font)}
+.tnode.sel rect{stroke:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.4))}
+.tnode.done rect{fill:rgba(57,194,107,.14)}
+.tedge{stroke:var(--rr-border);stroke-width:2;fill:none}
+.tedge.hot{stroke:var(--rr-accent);stroke-width:3}
+.srcpill{font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid var(--rr-border);color:var(--rr-muted)}
+.thumb.big{width:72px;height:72px}
+.thumb.xs{width:22px;height:22px}
+.chk .thumb{width:34px;height:34px}
+.citem{display:inline-flex;align-items:center;gap:5px;background:var(--rr-bg);border:1px solid var(--rr-border);
+  border-radius:999px;padding:2px 10px 2px 2px;margin:2px 4px 2px 0;font-size:12px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -191,10 +250,13 @@ footer{border-top:1px solid var(--rr-border);padding:22px 0;color:var(--rr-muted
   <section class="view" id="v-guides"></section>
   <section class="view" id="v-collections"></section>
   <section class="view" id="v-cargo"></section>
+  <section class="view" id="v-items"></section>
   <section class="view" id="v-planner"></section>
+  <section class="view" id="v-tree"></section>
   <section class="view" id="v-roulette"></section>
   <section class="view" id="v-servers"></section>
   <section class="view" id="v-settings"></section>
+  <div id="modalRoot"></div>
 </main>
 
 <footer class="wrap">
@@ -359,7 +421,7 @@ const PRESETS={
 
 /* ============================================================= STATE ============================================================= */
 const LS="robrun_cc_v1";
-const DEFAULT_STATE={collections:{},planner:{done:{},want:{},mode:"roi"},roulette:{stack:50000,risk:"balanced",goal:"double",target:100000},
+const DEFAULT_STATE={collections:{},farm:{},planner:{done:{},want:{},mode:"roi",cash:0},roulette:{stack:50000,risk:"balanced",goal:"double",target:100000},
   wipe:{startTs:null,region:"eu"},theme:{},settings:{}};
 let state=load();
 function load(){try{const s=JSON.parse(localStorage.getItem(LS));if(s&&typeof s==="object")return deepMerge(structuredClone(DEFAULT_STATE),s);}catch(e){}return structuredClone(DEFAULT_STATE);}
@@ -376,13 +438,13 @@ function tierBadge(t){const m={Basic:"b-basic",Additional:"b-add",Special:"b-spe
 
 /* ============================================================= TABS ============================================================= */
 const TABS=[["dashboard","Dashboard"],["guides","Guides"],["collections","Collections"],["cargo","Cargo"],
-  ["planner","Shipment Planner"],["roulette","Roulette"],["servers","Servers & Wipe"],["settings","Settings"]];
+  ["items","Items"],["planner","Planner"],["tree","Shipment Tree"],["roulette","Roulette"],["servers","Servers & Wipe"],["settings","Settings"]];
 function buildTabs(){const n=$("#tabs");TABS.forEach(([id,label])=>{const b=el("button",null,label);b.dataset.v=id;b.onclick=()=>show(id);n.appendChild(b);});}
 function show(id){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("active",b.dataset.v===id));
   document.querySelectorAll("section.view").forEach(s=>s.classList.toggle("active",s.id==="v-"+id));
   const r={dashboard:renderDashboard,guides:renderGuides,collections:renderCollections,cargo:renderCargo,
-    planner:renderPlanner,roulette:renderRoulette,servers:renderServers,settings:renderSettings}[id];
+    items:renderItems,planner:renderPlanner,tree:renderTree,roulette:renderRoulette,servers:renderServers,settings:renderSettings}[id];
   if(r)r();
   window.scrollTo({top:0,behavior:"smooth"});
   location.hash=id;
@@ -477,13 +539,21 @@ function renderCollections(){
       html+=`<div class="chk ${st==="done"?"done":""}" onclick="cycleColl('${c.id}')">
         <input type="checkbox" ${st==="done"?"checked":""} onclick="event.stopPropagation();cycleColl('${c.id}')">
         <div class="t"><div class="nm">${c.id} ${st==="plan"?'<span class="badge b-add">PLAN</span>':''} ${st==="done"?'<span class="badge b-uncommon">PACKED</span>':''}</div>
-        <div class="meta">${esc(c.items)}</div></div>
+        <div class="meta">${collItemsHTML(c.items)}</div></div>
         <div style="text-align:right"><div class="gold num">+${c.profit.toLocaleString()}</div><div class="meta">fence ${FMT(c.fence)}</div></div>
       </div>`;
     });
     html+="</div>";
   });
+  html+=`<h2 class="sec"><span class="bar"></span>🧺 Farm checklist</h2>
+    <div class="card">${farmListHTML()}</div>`;
   v.innerHTML=html;
+}
+function collItemsHTML(items){
+  const parts=items.split(",");
+  return parts.map(raw=>{const nm=raw.trim().replace(/\s*×\s*\d+/,"").replace(/⭐.*$/,"").trim();
+    if(!nm)return "";const it=GAME.loaded?GAME.nameIx[nm.toLowerCase()]:null;
+    return it?`<span class="citem">${thumb(it.ic,it.r,nm,"xs")}${esc(nm)}</span>`:`<span class="citem">${esc(raw.trim())}</span>`;}).join("");
 }
 
 /* ============================================================= CARGO ============================================================= */
@@ -541,14 +611,20 @@ function optimalRoute(wantSet,mode){
   return order;
 }
 function toggleWant(id){state.planner.want[id]=!state.planner.want[id];if(!state.planner.want[id])delete state.planner.want[id];save();renderPlanner();}
-function toggleDone(id){state.planner.done[id]=!state.planner.done[id];if(!state.planner.done[id])delete state.planner.done[id];save();renderPlanner();}
+function toggleDone(id){state.planner.done[id]=!state.planner.done[id];if(!state.planner.done[id])delete state.planner.done[id];save();
+  const cur=location.hash.replace("#","")||"dashboard";
+  if(cur==="tree"){const g=document.querySelector('#tg .tnode[data-id="'+id+'"]');if(g)g.classList.toggle("done",!!state.planner.done[id]);if(treeView.sel===id)treeSelect(id);}
+  else renderPlanner();}
 function setMode(m){state.planner.mode=m;save();renderPlanner();}
+function setCash(){const el=$("#plCash");state.planner.cash=+(el&&el.value)||0;save();renderPlanner();}
 function selectAllNodes(on){NODES.forEach(n=>{if(on)state.planner.want[n.id]=true;else delete state.planner.want[n.id];});save();renderPlanner();}
 function renderPlanner(){
   const v=$("#v-planner");
   const want=new Set(Object.keys(state.planner.want).filter(k=>state.planner.want[k]));
   const mode=state.planner.mode||"roi";
   const route=want.size?optimalRoute(want,mode):[];
+  const cash=+state.planner.cash||0;
+  let rc=0,affordN=0;route.forEach(n=>{rc+=n.cost;if(cash>0&&rc<=cash)affordN++;});
   let cum=0;
   const steps=route.map((n,i)=>{const d=!!state.planner.done[n.id];cum+=n.cost;
     const extra=n.loop?`<span class="green">loop +${FMT(n.sell-n.buy)}/ea</span>`:(n.buy?`rebuy ${FMT(n.buy)}`:"");
@@ -556,7 +632,7 @@ function renderPlanner(){
       <div class="n">${i+1}</div>
       <div style="flex:1">
         <div class="row" style="justify-content:space-between">
-          <b>${esc(n.name)} ${n.approx?'<span class="badge b-common">approx</span>':''}</b>
+          <b>${esc(n.name)} ${n.approx?'<span class="badge b-common">approx</span>':''} ${cash>0&&cum<=cash?'<span class="badge b-uncommon">✓ affordable</span>':''}</b>
           <span class="num gold">${n.cost?FMT(n.cost):"free"}</span>
         </div>
         <div class="meta muted" style="font-size:12.5px;margin-top:2px">${esc(n.cat)} · ${esc(n.note)} ${extra?' · '+extra:''}</div>
@@ -585,8 +661,10 @@ function renderPlanner(){
           <div class="t"><div class="nm">${esc(n.name)}</div><div class="meta">${esc(n.cat)} · unlock ${n.cost?FMT(n.cost):'free'}</div></div></div>`;}).join("")}
       </div></div>
       <div class="card"><h3>🗺️ Optimal route ${route.length?`<span class="badge b-add">${route.length} steps</span>`:''}</h3>
-        ${route.length?`<div class="row" style="justify-content:space-between;margin-bottom:10px">
+        ${route.length?`<label class="fld" style="margin-bottom:10px">💵 Your bankroll ($) — highlights what you can afford now<input type="number" id="plCash" value="${cash}" step="10000" onchange="setCash()"></label>
+          <div class="row" style="justify-content:space-between;margin-bottom:6px">
           <span class="muted">Total unlock cost</span><b class="gold num">${FMT(totalCost)}</b></div>
+          ${cash>0?`<div class="note ${affordN>=route.length?'tip':''}" style="margin-bottom:10px">With <b>${FMT(cash)}</b> you can unlock <b>${affordN}/${route.length}</b> steps right now${affordN<route.length?` — need <b class="gold">${FMT(Math.max(0,totalCost-cash))}</b> more to finish`:` — the whole route is covered! 🎉`}.</div>`:''}
           ${loopNode?`<div class="note tip">Money engine in route: <b>${esc(loopNode.name)}</b> ~+${FMT(loopNode.sell-loopNode.buy)} per cycle — fund the rest with it.</div>`:''}
           ${steps}`:`<div class="muted">Pick one or more goals on the left to generate your route.</div>`}
       </div>
@@ -705,6 +783,21 @@ function renderRoulette(){
     <div class="card" style="padding:4px"><table><thead><tr><th>Bet</th><th class="r">Numbers</th><th class="r">Pays</th><th class="r">Win %</th><th class="r">$1,000 returns</th></tr></thead><tbody>
       ${ROULETTE.map(b=>`<tr><td>${b.name}</td><td class="r">${b.nums}</td><td class="r">${b.pays}:1</td><td class="r">${(b.win*100).toFixed(2)}%</td><td class="r">${FMT(1000*(b.pays+1))}</td></tr>`).join("")}
     </tbody></table></div>
+
+    <h2 class="sec"><span class="bar"></span>🎲 Session simulator</h2>
+    <div class="card">
+      <p class="sub" style="margin-top:0">Monte-Carlo stress test: 10,000 imaginary sessions with your chosen bet, showing how often you'd reach the target versus going bust. Proof that no system beats the edge.</p>
+      <div class="filters">
+        <label class="fld">Start $<input type="number" id="simStack" value="${+R.stack}" step="1000"></label>
+        <label class="fld">Target $<input type="number" id="simTarget" value="${+R.target||(+R.stack*2)}" step="1000"></label>
+        <label class="fld">Stake / spin $<input type="number" id="simStake" value="${rec.stake}" step="1000"></label>
+        <label class="fld">Max spins<input type="number" id="simSpins" value="20" min="1" max="500"></label>
+        <label class="fld">Bet<select id="simBet">${ROULETTE.map(b=>`<option value="${b.name}" ${b.name===rec.bet.name?'selected':''}>${b.name} (${b.pays}:1)</option>`).join("")}</select></label>
+      </div>
+      <button class="btn" onclick="runRouletteSim()">Run 10,000 sims</button>
+      <div id="simOut" style="margin-top:14px"></div>
+    </div>
+
     <div class="note warn">Table cap: <b>$200,000 per position</b>. One round ≈ 43s. The 2.7% edge applies identically to every bet — treat roulette as entertainment, not income.</div>`;
   $("#rGoal").addEventListener("change",e=>{$("#rTargetWrap").style.display=e.target.value==="target"?"":"none";});
 }
@@ -836,7 +929,7 @@ function toHex(c){c=c.trim();if(c.startsWith("#"))return c.length===4?"#"+[...c.
   const m=c.match(/rgba?\(([^)]+)\)/);if(m){const p=m[1].split(",").map(x=>parseInt(x));return "#"+p.slice(0,3).map(x=>x.toString(16).padStart(2,"0")).join("");}return "#000000";}
 
 /* ============================================================= RESETS ============================================================= */
-function resetPlanner(){if(!confirm("Reset the shipment plan (goals + done)?"))return;state.planner={done:{},want:{},mode:state.planner.mode||"roi"};save();renderPlanner();updateLivePills();toast("Plan reset");}
+function resetPlanner(){if(!confirm("Reset the shipment plan (goals + done)?"))return;state.planner={done:{},want:{},mode:state.planner.mode||"roi",cash:0};save();renderPlanner();updateLivePills();toast("Plan reset");}
 function resetCollections(){if(!confirm("Clear all collection progress?"))return;state.collections={};save();renderCollections();updateLivePills();toast("Collections reset");}
 function resetRoulette(){state.roulette=structuredClone(DEFAULT_STATE.roulette);save();renderRoulette();toast("Roulette plan reset");}
 function resetWipe(){state.wipe={startTs:null,region:state.wipe.region||"eu"};save();renderServers();toast("Wipe timer reset");}
@@ -891,6 +984,247 @@ function updateLivePills(){
   $("#ftState").textContent = LIVE? " · live data on" : " · offline snapshot";
 }
 
+/* ============================================================= GAME DATA (items + shipment tree) ============================================================= */
+const RARITY={1:["Common","b-common"],2:["Uncommon","b-uncommon"],3:["Rare","b-add"],4:["Epic","b-epic"],5:["Legendary","b-legend"],6:["Exotic","b-exotic"]};
+const RBADGE={1:'b-common',2:'b-uncommon',3:'b-add',4:'b-epic',5:'b-legend',6:'b-exotic'};
+const RCOLOR={1:'#c6ccd8',2:'#6ee29b',3:'#9fccff',4:'#c6a3ff',5:'#ffcf7a',6:'#ff8d86'};
+const CATLABEL={"weapons":"Weapons","ammo-grenades":"Ammo & Grenades","armor-bags":"Armor & Bags","medicine":"Medicine","drugs":"Drugs","valuables":"Valuables","vehicles":"Vehicles","car-upgrades":"Car Upgrades","base":"Base Building","keys-tools":"Keys & Tools"};
+const TREE_CATS=[{id:"custom_node_documents",label:"Documents"},{id:"custom_node_cars",label:"Vehicles"},{id:"custom_node_houses",label:"Construction"},{id:"custom_node_furniture",label:"Furnishings"},{id:"custom_node_farm",label:"Production"},{id:"custom_node_ammo",label:"Weapons"},{id:"custom_node_gears",label:"Gear"},{id:"custom_node_gadjets",label:"Gadgets"}];
+const EMBEDDED_ITEMS=[
+ {ic:"fukurou_tensa",n:"Fukurou Tensa",r:2,c:"vehicles",ty:"Car",b:200000,s:80000,d:"An affordable car for everyday use."},
+ {ic:"car_suspension_2",n:"Racing Rotor",r:4,c:"car-upgrades",ty:"Car Upgrade",b:61500,s:24600,d:"Significantly improves stability and tire traction. Won't drop on death."},
+ {ic:"car_steering_rack_1",n:"Steering Rack",r:4,c:"car-upgrades",ty:"Car Upgrade",b:68000,s:27200,d:"Improves handling and control."},
+ {ic:"car_steering_rack_2",n:"Reinforced Steering Rack",r:5,c:"car-upgrades",ty:"Car Upgrade",b:270000,s:108000,d:"Significantly improves handling and control."},
+ {ic:"car_ecu_1",n:"ECU",r:2,c:"car-upgrades",ty:"Car Upgrade",b:14000,s:5600,d:"Provides better performance."},
+ {ic:"car_ecu_2",n:"Improved ECU",r:4,c:"car-upgrades",ty:"Car Upgrade",b:75000,s:30000,d:"Significantly boosts engine performance."},
+ {ic:"car_ecu_3",n:"High-performance ECU",r:5,c:"car-upgrades",ty:"Car Upgrade",b:330000,s:132000,d:"Boosts engine performance to the maximum."},
+ {ic:"royal_e",n:"Royal E",r:4,c:"vehicles",ty:"Car",b:1000000,s:400000,d:"A comfortable sedan with an extra-large trunk."},
+ {ic:"longhorn_wild",n:"Longhorn Wild",r:5,c:"vehicles",ty:"Car",b:4500000,s:1800000,d:"A powerful car with fast acceleration."},
+ {ic:"buletti_soltempra",n:"Buletti Soltempra",r:6,c:"vehicles",ty:"Car",b:10000000,s:4000000,d:"Maximum speed. Maximum prestige."},
+ {ic:"car_turbocharger_1",n:"Turbo Kit",r:4,c:"car-upgrades",ty:"Car Upgrade",b:79500,s:31800,d:"Boosts engine power."},
+ {ic:"car_turbocharger_2",n:"Improved Turbo Kit",r:5,c:"car-upgrades",ty:"Car Upgrade",b:238000,s:95200,d:"Significantly boosts engine power."},
+ {ic:"car_engine_cooling_1",n:"Intercooler",r:4,c:"car-upgrades",ty:"Car Upgrade",b:72000,s:28800,d:"Better engine performance under high load."},
+ {ic:"car_engine_cooling_2",n:"Improved Intercooler",r:5,c:"car-upgrades",ty:"Car Upgrade",b:270000,s:108000,d:"Significantly improves engine performance under load."},
+ {ic:"longhorn_van",n:"Longhorn Van",r:2,c:"vehicles",ty:"Car",b:180000,s:72000,d:"A spacious van for transporting your catch."},
+ {ic:"longhorn_titan",n:"Longhorn Titan",r:4,c:"vehicles",ty:"Car",b:900000,s:360000,d:"A powerful and spacious SUV."},
+ {ic:"royal_j",n:"Royal J",r:5,c:"vehicles",ty:"Car",b:4000000,s:1600000,d:"A versatile crossover for comfortable travel."},
+ {ic:"car_police_radio_1",n:"Police Radio",r:5,c:"car-upgrades",ty:"Car Upgrade",b:300000,s:120000,d:"Tracks nearby patrols and the Looty Bay encounter feed."},
+ {ic:"car_inventory_1",n:"Trunk Bags",r:2,c:"car-upgrades",ty:"Car Upgrade",b:1200,s:480,d:"Increases trunk capacity."},
+ {ic:"car_inventory_2",n:"Large Trunk Bags",r:4,c:"car-upgrades",ty:"Car Upgrade",b:70500,s:28200,d:"Significantly increases trunk capacity."},
+ {ic:"car_inventory_3",n:"Spacious Trunk Bags",r:5,c:"car-upgrades",ty:"Car Upgrade",b:270000,s:108000,d:"Increases trunk capacity to the maximum."},
+ {ic:"car_cargo_1",n:"Cargo Rack",r:4,c:"car-upgrades",ty:"Car Upgrade",b:86500,s:34600,d:"Increases cargo capacity."},
+ {ic:"car_cargo_2",n:"Reinforced Cargo Rack",r:5,c:"car-upgrades",ty:"Car Upgrade",b:350000,s:140000,d:"Significantly increases cargo capacity."},
+ {ic:"romanov_r8",n:"Romanov R8",r:6,c:"vehicles",ty:"Helicopter",b:10000000,s:4000000,d:"A versatile helicopter. Requires a helipad."},
+ {ic:"gold_bar_1",n:"Gold Bar",r:5,c:"valuables",ty:"Jewellery",b:null,s:52000,d:"Heavy, yellow, beautiful. Can be bartered."},
+ {ic:"egg_faberge_1",n:"BIG EGG #53",r:6,c:"valuables",ty:"Jewellery",b:null,s:550000,d:"A legendary and one-of-a-kind jeweled masterpiece!"},
+ {ic:"gemstone_1",n:"Diamond in Case",r:6,c:"valuables",ty:"Jewellery",b:null,s:200000,d:"My comfortable life on a tropical island."},
+ {ic:"action_camera_1_cumulative",n:"Action Camera",r:2,c:"valuables",ty:"Electronics",b:15000,s:1500,d:"Filled by crimes; when full it sells for a lot."},
+ {ic:"painkiller_1",n:"Painkillers",r:2,c:"medicine",ty:"Medicine",b:500,s:200,d:"A strong medication with an immediate effect."},
+ {ic:"lockpick_1",n:"Lockpick",r:2,c:"keys-tools",ty:"Tool",b:99,s:40,d:"Silently unlock doors, containers and trunks."},
+ {ic:"vest1_m1",n:"Light Body Armor",r:1,c:"armor-bags",ty:"Armor",b:4000,s:1600,d:"Standard lightweight body armor."},
+ {ic:"kl545_m1",n:"KL-545 Mk1",r:2,c:"weapons",ty:"Assault Rifle",b:6000,s:2400,d:"A reliable assault rifle."},
+ {ic:"dp9_m1",n:"DP-9 Mk1",r:2,c:"weapons",ty:"Pistol",b:300,s:120,d:"A versatile semi-automatic pistol."},
+];
+const EMBEDDED_TREE=[
+ {id:"fukurou_tensa",ic:"fukurou_tensa",n:"Fukurou Tensa",r:2,cat:"custom_node_cars",req:[],unl:["royal_e","car_engine_cooling_1","car_ecu_1","car_steering_rack_1"],cost:50000,buy:200000,yr:0,t:1,x:-900,y:360},
+ {id:"car_suspension_2",ic:"car_suspension_2",n:"Racing Rotor",r:4,cat:"custom_node_cars",req:["car_steering_rack_1"],unl:[],cost:100000,buy:61500,yr:75,t:2,x:-1380,y:900},
+ {id:"car_steering_rack_1",ic:"car_steering_rack_1",n:"Steering Rack",r:4,cat:"custom_node_cars",req:["fukurou_tensa"],unl:["car_steering_rack_2","car_suspension_2"],cost:100000,buy:68000,yr:0,t:2,x:-1260,y:720},
+ {id:"car_steering_rack_2",ic:"car_steering_rack_2",n:"Reinforced Steering Rack",r:5,cat:"custom_node_cars",req:["car_steering_rack_1"],unl:[],cost:220000,buy:270000,yr:0,t:3,x:-1260,y:1080},
+ {id:"car_ecu_1",ic:"car_ecu_1",n:"ECU",r:2,cat:"custom_node_cars",req:["fukurou_tensa"],unl:["car_ecu_2"],cost:30000,buy:14000,yr:0,t:1,x:-1140,y:540},
+ {id:"car_ecu_2",ic:"car_ecu_2",n:"Improved ECU",r:4,cat:"custom_node_cars",req:["car_ecu_1"],unl:["car_ecu_3"],cost:160000,buy:75000,yr:0,t:2,x:-1140,y:900},
+ {id:"car_ecu_3",ic:"car_ecu_3",n:"High-performance ECU",r:5,cat:"custom_node_cars",req:["car_ecu_2"],unl:[],cost:260000,buy:330000,yr:0,t:3,x:-1140,y:1080},
+ {id:"royal_e",ic:"royal_e",n:"Royal E",r:4,cat:"custom_node_cars",req:["fukurou_tensa"],unl:["car_turbocharger_1","longhorn_wild"],cost:200000,buy:1000000,yr:0,t:2,x:-900,y:720},
+ {id:"longhorn_wild",ic:"longhorn_wild",n:"Longhorn Wild",r:5,cat:"custom_node_cars",req:["royal_e"],unl:["buletti_soltempra"],cost:500000,buy:4500000,yr:0,t:3,x:-900,y:1080},
+ {id:"buletti_soltempra",ic:"buletti_soltempra",n:"Buletti Soltempra",r:6,cat:"custom_node_cars",req:["longhorn_wild"],unl:[],cost:2000000,buy:10000000,yr:0,t:3,x:-900,y:1260},
+ {id:"car_turbocharger_1",ic:"car_turbocharger_1",n:"Turbo Kit",r:4,cat:"custom_node_cars",req:["royal_e"],unl:["car_turbocharger_2"],cost:110000,buy:79500,yr:0,t:2,x:-780,y:900},
+ {id:"car_turbocharger_2",ic:"car_turbocharger_2",n:"Improved Turbo Kit",r:5,cat:"custom_node_cars",req:["car_turbocharger_1"],unl:[],cost:210000,buy:238000,yr:0,t:3,x:-780,y:1080},
+ {id:"car_engine_cooling_1",ic:"car_engine_cooling_1",n:"Intercooler",r:4,cat:"custom_node_cars",req:["fukurou_tensa"],unl:["car_engine_cooling_2"],cost:120000,buy:72000,yr:0,t:2,x:-1020,y:900},
+ {id:"car_engine_cooling_2",ic:"car_engine_cooling_2",n:"Improved Intercooler",r:5,cat:"custom_node_cars",req:["car_engine_cooling_1"],unl:[],cost:200000,buy:270000,yr:0,t:3,x:-1020,y:1080},
+ {id:"longhorn_van",ic:"longhorn_van",n:"Longhorn Van",r:2,cat:"custom_node_cars",req:[],unl:["car_inventory_1","longhorn_titan"],cost:50000,buy:180000,yr:0,t:1,x:-420,y:360},
+ {id:"longhorn_titan",ic:"longhorn_titan",n:"Longhorn Titan",r:4,cat:"custom_node_cars",req:["longhorn_van"],unl:["car_police_radio_1","car_cargo_1","royal_j"],cost:200000,buy:900000,yr:0,t:2,x:-420,y:720},
+ {id:"royal_j",ic:"royal_j",n:"Royal J",r:5,cat:"custom_node_cars",req:["longhorn_titan"],unl:[],cost:500000,buy:4000000,yr:0,t:3,x:-660,y:1080},
+ {id:"car_police_radio_1",ic:"car_police_radio_1",n:"Police Radio",r:5,cat:"custom_node_cars",req:["longhorn_titan"],unl:[],cost:200000,buy:300000,yr:275,t:3,x:-420,y:1080},
+ {id:"car_inventory_1",ic:"car_inventory_1",n:"Trunk Bags",r:2,cat:"custom_node_cars",req:["longhorn_van"],unl:["car_inventory_2"],cost:20000,buy:1200,yr:0,t:1,x:-300,y:540},
+ {id:"car_inventory_2",ic:"car_inventory_2",n:"Large Trunk Bags",r:4,cat:"custom_node_cars",req:["car_inventory_1"],unl:["car_inventory_3"],cost:130000,buy:70500,yr:0,t:2,x:-300,y:900},
+ {id:"car_inventory_3",ic:"car_inventory_3",n:"Spacious Trunk Bags",r:5,cat:"custom_node_cars",req:["car_inventory_2"],unl:[],cost:220000,buy:270000,yr:0,t:3,x:-300,y:1080},
+ {id:"car_cargo_1",ic:"car_cargo_1",n:"Cargo Rack",r:4,cat:"custom_node_cars",req:["longhorn_titan"],unl:["car_cargo_2"],cost:150000,buy:86500,yr:0,t:2,x:-540,y:900},
+ {id:"car_cargo_2",ic:"car_cargo_2",n:"Reinforced Cargo Rack",r:5,cat:"custom_node_cars",req:["car_cargo_1"],unl:[],cost:250000,buy:350000,yr:0,t:3,x:-540,y:1080},
+ {id:"romanov_r8",ic:"romanov_r8",n:"Romanov R8",r:6,cat:"custom_node_cars",req:[],unl:[],cost:2000000,buy:10000000,yr:0,t:3,x:-1500,y:1260},
+];
+const GAME={items:[],ships:[],treeCats:TREE_CATS,nameIx:{},iconIx:{},itemsLive:false,shipsLive:false,loaded:false};
+const SERVED=location.protocol==="http:"||location.protocol==="https:";
+function imgUrl(icon){if(!icon)return null;return SERVED?("img?icon="+encodeURIComponent(icon)):("https://static.metaforge.app/rob-run/items/"+encodeURIComponent(icon)+".webp");}
+function initials(name){return (String(name||"?").replace(/[^A-Za-z0-9 ]/g," ").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("")||"?").toUpperCase();}
+function thumb(icon,rarity,name,cls){const u=imgUrl(icon);return `<span class="thumb rar r${rarity||1} ${cls||""}"><span class="ph">${initials(name)}</span>${u?`<img loading="lazy" src="${u}" alt="" onerror="this.classList.add('gone')">`:""}</span>`;}
+function trunc(s,n){s=String(s||"");return s.length>n?s.slice(0,n-1)+"…":s;}
+function buildIndexes(){GAME.nameIx={};GAME.iconIx={};GAME.items.forEach(i=>{GAME.nameIx[(i.n||"").toLowerCase()]=i;GAME.iconIx[i.ic]=i;});}
+async function tryJSON(u){try{const r=await fetch(u,{cache:"no-store"});if(!r.ok)return null;return await r.json();}catch(e){return null;}}
+async function loadGameData(){
+  let it=await tryJSON("api/items");if(!it)it=await tryJSON("data/items.json");
+  let sh=await tryJSON("api/shipments");if(!sh)sh=await tryJSON("data/shipments.json");
+  GAME.itemsLive=!!(it&&it.items); GAME.shipsLive=!!(sh&&sh.nodes);
+  GAME.items=GAME.itemsLive? it.items.map(i=>({ic:i.icon,n:i.name,r:i.rarity,c:i.category,ty:i.type,b:i.buy,s:i.sell,d:i.text||(i.description&&i.description[0]&&i.description[0].t)||"",stats:i.stats||null,ship:i.shipment||null})) : EMBEDDED_ITEMS.slice();
+  GAME.ships=GAME.shipsLive? sh.nodes.map(n=>({id:n.id,ic:n.item,n:n.name,r:n.rarity,cat:n.category,req:n.requires||[],unl:n.unlocks||[],cost:n.cost,buy:n.buy,yr:n.years,t:n.tier,x:n.x,y:n.y})) : EMBEDDED_TREE.slice();
+  GAME.treeCats=(sh&&sh.categories)||TREE_CATS;
+  GAME.loaded=true; buildIndexes();
+  const cur=location.hash.replace("#","")||"dashboard";
+  if(["items","tree","collections"].includes(cur))show(cur);
+}
+
+/* ---------- ITEMS tab ---------- */
+let itemFilter={q:"",cat:"",rar:"",sort:"sell"};
+function filteredItems(){let l=GAME.items.filter(i=>{
+  if(itemFilter.q&&!(i.n||"").toLowerCase().includes(itemFilter.q.toLowerCase()))return false;
+  if(itemFilter.cat&&i.c!==itemFilter.cat)return false;
+  if(itemFilter.rar&&String(i.r)!==itemFilter.rar)return false;return true;});
+  const s=itemFilter.sort;l.sort((a,b)=>s==="name"?(a.n>b.n?1:-1):s==="buy"?((b.b||0)-(a.b||0)):((b.s||0)-(a.s||0)));return l;}
+function itemCard(i){return `<div class="icard" onclick="itemDetail('${i.ic}')">${thumb(i.ic,i.r,i.n)}
+  <div class="nm">${esc(i.n)}</div><span class="badge ${RBADGE[i.r]||"b-common"}">${(RARITY[i.r]||["?"])[0]}</span>
+  <div class="pr gold">${i.s!=null?FMT(i.s):"—"}</div></div>`;}
+function renderItemsGrid(){const l=filteredItems();const g=$("#v-items .igrid");if(g)g.innerHTML=l.slice(0,400).map(itemCard).join("");const c=$("#itemCount");if(c)c.textContent=l.length+" items"+(l.length>400?" (showing 400)":"");}
+function renderItems(){const v=$("#v-items");
+  if(!GAME.loaded){v.innerHTML='<h1 class="page">Items</h1><p class="sub">Loading item database…</p>';return;}
+  const cats=[...new Set(GAME.items.map(i=>i.c))].sort();const l=filteredItems();
+  v.innerHTML=`<h1 class="page">Items <span class="srcpill">${GAME.itemsLive?GAME.items.length+" loaded":"sample — run the launcher (online) for all 482"}</span></h1>
+   <p class="sub">Search the item database — price, rarity & type. Click any item for details and its picture.</p>
+   <div class="filters">
+     <input id="ifq" placeholder="Search name…" value="${esc(itemFilter.q)}">
+     <select id="ifc"><option value="">All categories</option>${cats.map(c=>`<option value="${c}" ${itemFilter.cat===c?"selected":""}>${esc(CATLABEL[c]||c)}</option>`).join("")}</select>
+     <select id="ifr"><option value="">All rarities</option>${[1,2,3,4,5,6].map(r=>`<option value="${r}" ${itemFilter.rar==String(r)?"selected":""}>${RARITY[r][0]}</option>`).join("")}</select>
+     <select id="ifs"><option value="sell" ${itemFilter.sort==="sell"?"selected":""}>Sort: Sell $</option><option value="buy" ${itemFilter.sort==="buy"?"selected":""}>Sort: Buy $</option><option value="name" ${itemFilter.sort==="name"?"selected":""}>Sort: Name</option></select>
+     <span class="muted" id="itemCount">${l.length} items</span>
+   </div>
+   <div class="igrid">${l.slice(0,400).map(itemCard).join("")}</div>`;
+  $("#ifq").addEventListener("input",e=>{itemFilter.q=e.target.value;renderItemsGrid();});
+  $("#ifc").addEventListener("change",e=>{itemFilter.cat=e.target.value;renderItems();});
+  $("#ifr").addEventListener("change",e=>{itemFilter.rar=e.target.value;renderItems();});
+  $("#ifs").addEventListener("change",e=>{itemFilter.sort=e.target.value;renderItems();});
+}
+function itemDetail(icon){const i=GAME.iconIx[icon];if(!i){toast("No details for this item");return;}
+  const stats=(i.stats&&i.stats.length)?`<h4 style="margin:14px 0 4px;color:var(--rr-accent);font-size:13px">Stats</h4>`+i.stats.map(s=>`<div class="statrow"><span class="muted">${esc(s[0])}</span><b>${esc(s[1])}</b></div>`).join(""):"";
+  const ship=i.ship?`<div class="note tip" style="margin-top:12px">Unlockable via Larry's shipments — Tier ${esc(i.ship.tier||"?")}${i.ship.price?", price "+FMT(i.ship.price):""}.</div>`:"";
+  openModal(`<div class="hd">${thumb(i.ic,i.r,i.n,"big")}<div><h3 style="margin:0 0 5px">${esc(i.n)}</h3><span class="badge ${RBADGE[i.r]||"b-common"}">${(RARITY[i.r]||["?"])[0]}</span> <span class="muted">${esc(CATLABEL[i.c]||i.c)}${i.ty?" · "+esc(i.ty):""}</span></div><button class="x" onclick="closeModal()">×</button></div>
+   <div class="bd">${i.d?`<p style="margin-top:0">${esc(i.d)}</p>`:""}
+     <div class="statrow"><span class="muted">Sell (Fence)</span><b class="gold num">${i.s!=null?FMT(i.s):"—"}</b></div>
+     ${i.b!=null?`<div class="statrow"><span class="muted">Buy / Black Market</span><b class="num">${FMT(i.b)}</b></div>`:""}
+     ${stats}${ship}</div>`);}
+function openModal(html){$("#modalRoot").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`;}
+function closeModal(){$("#modalRoot").innerHTML="";}
+
+/* ---------- SHIPMENT TREE ---------- */
+let treeView={scale:1,tx:0,ty:0,init:false,sel:null,cat:""};
+let treeDrag={on:false,x:0,y:0};let treeWired=false;
+function applyTreeTransform(){const g=$("#tg");if(g)g.setAttribute("transform",`translate(${treeView.tx},${treeView.ty}) scale(${treeView.scale})`);}
+function treeNodes(){return GAME.ships.filter(n=>!treeView.cat||n.cat===treeView.cat);}
+function treeFit(){const ns=treeNodes();const wrap=$("#twrap");if(!ns.length||!wrap)return;
+  const pad=130,xs=ns.map(n=>n.x),ys=ns.map(n=>n.y);
+  const minx=Math.min(...xs)-pad,maxx=Math.max(...xs)+pad,miny=Math.min(...ys)-pad,maxy=Math.max(...ys)+pad;
+  const w=maxx-minx,h=maxy-miny,cw=wrap.clientWidth,ch=wrap.clientHeight;
+  const s=Math.min(cw/w,ch/h);treeView.scale=s;treeView.tx=cw/2-s*(minx+maxx)/2;treeView.ty=ch/2-s*(miny+maxy)/2;treeView.init=true;applyTreeTransform();}
+function treeZoom(f){const wrap=$("#twrap");if(!wrap)return;const cx=wrap.clientWidth/2,cy=wrap.clientHeight/2;
+  treeView.tx=cx-(cx-treeView.tx)*f;treeView.ty=cy-(cy-treeView.ty)*f;treeView.scale*=f;applyTreeTransform();}
+function drawTree(){const ns=treeNodes();const pos=Object.fromEntries(ns.map(n=>[n.id,n]));const NW=154,NH=100;
+  let edges="";ns.forEach(n=>(n.unl||[]).forEach(c=>{if(pos[c]){const a=n,b=pos[c];
+    edges+=`<path class="tedge" d="M${a.x} ${a.y+NH/2} C ${a.x} ${(a.y+b.y)/2}, ${b.x} ${(a.y+b.y)/2}, ${b.x} ${b.y-NH/2}"/>`;}}));
+  let gn="";ns.forEach(n=>{const done=state.planner&&state.planner.done&&state.planner.done[n.id];const col=RCOLOR[n.r]||"#888";const u=imgUrl(n.ic);
+    gn+=`<g class="tnode ${done?"done":""} ${treeView.sel===n.id?"sel":""}" data-id="${n.id}" transform="translate(${n.x-NW/2},${n.y-NH/2})">
+      <rect width="${NW}" height="${NH}" rx="13" style="stroke:${col}"></rect>
+      ${u?`<image href="${u}" x="${NW/2-25}" y="9" width="50" height="50" style="pointer-events:none"></image>`:""}
+      <text x="${NW/2}" y="74" text-anchor="middle" font-size="12.5" font-weight="700">${esc(trunc(n.n,17))}</text>
+      <text x="${NW/2}" y="91" text-anchor="middle" font-size="11.5" fill="var(--rr-accent)" font-family="var(--rr-mono)">${n.cost?FMTk(n.cost):"free"}</text></g>`;});
+  $("#tg").innerHTML=edges+gn;
+  document.querySelectorAll("#tg .tnode").forEach(g=>g.addEventListener("click",()=>treeSelect(g.dataset.id)));
+  if(!treeView.init)treeFit();else applyTreeTransform();}
+function setupTreePanZoom(){const svg=$("#tsvg");if(!svg)return;
+  svg.addEventListener("wheel",e=>{e.preventDefault();const r=svg.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;
+    const f=e.deltaY<0?1.12:0.892;treeView.tx=mx-(mx-treeView.tx)*f;treeView.ty=my-(my-treeView.ty)*f;treeView.scale*=f;applyTreeTransform();},{passive:false});
+  svg.addEventListener("mousedown",e=>{treeDrag.on=true;treeDrag.x=e.clientX;treeDrag.y=e.clientY;svg.classList.add("drag");});
+  if(!treeWired){treeWired=true;
+    window.addEventListener("mousemove",e=>{if(!treeDrag.on)return;treeView.tx+=e.clientX-treeDrag.x;treeView.ty+=e.clientY-treeDrag.y;treeDrag.x=e.clientX;treeDrag.y=e.clientY;applyTreeTransform();});
+    window.addEventListener("mouseup",()=>{treeDrag.on=false;const s=$("#tsvg");if(s)s.classList.remove("drag");});}}
+function treeSelect(id){treeView.sel=id;document.querySelectorAll("#tg .tnode").forEach(g=>g.classList.toggle("sel",g.dataset.id===id));
+  const n=GAME.ships.find(x=>x.id===id);const box=$("#tdetail");if(!n||!box)return;const item=GAME.iconIx[n.ic];
+  const nm=rid=>{const m=GAME.ships.find(x=>x.id===rid);return m?m.n:rid;};
+  const done=!!(state.planner.done&&state.planner.done[n.id]);
+  box.innerHTML=`<div class="row" style="gap:14px;align-items:flex-start">${thumb(n.ic,n.r,n.n,"big")}
+    <div style="flex:1">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(n.n)} <span class="badge ${RBADGE[n.r]||"b-common"}">${(RARITY[n.r]||["?"])[0]}</span></h3>
+        <label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" ${done?"checked":""} onclick="toggleDone('${n.id}')"> unlocked</label></div>
+      ${item&&item.d?`<div class="muted" style="font-size:13px;margin:6px 0">${esc(item.d)}</div>`:""}
+      <div class="statrow"><span class="muted">Unlock cost</span><b class="gold num">${n.cost?FMT(n.cost):"free"}</b></div>
+      <div class="statrow"><span class="muted">Black-market buy</span><b class="num">${n.buy!=null?FMT(n.buy):"—"}</b></div>
+      <div class="statrow"><span class="muted">Tier</span><b>${n.t||"—"}</b></div>
+      ${n.yr?`<div class="statrow"><span class="muted">Research</span><b>${n.yr}</b></div>`:""}
+      <div class="statrow"><span class="muted">Requires</span><b>${n.req.length?n.req.map(nm).map(esc).join(", "):"nothing"}</b></div>
+      <div class="statrow"><span class="muted">Unlocks</span><b>${n.unl.length?n.unl.map(nm).map(esc).join(", "):"—"}</b></div>
+    </div></div>`;}
+function renderTree(){const v=$("#v-tree");
+  if(!GAME.loaded){v.innerHTML='<h1 class="page">Shipment Tree</h1><p class="sub">Loading tree…</p>';return;}
+  v.innerHTML=`<h1 class="page">Shipment Tree <span class="srcpill">${GAME.shipsLive?GAME.ships.length+" unlocks":"sample branch — run the launcher for the full tree"}</span></h1>
+    <p class="sub">Larry's unlock tree. Scroll to zoom, drag to pan, click any node for its details.</p>
+    <div class="row" style="margin-bottom:10px">
+      <select id="tcat"><option value="">All branches</option>${(GAME.treeCats||[]).map(c=>`<option value="${c.id}" ${treeView.cat===c.id?"selected":""}>${esc(c.label)}</option>`).join("")}</select>
+      <span class="muted">${treeNodes().length} unlocks shown</span>
+      <span class="srcpill" style="margin-left:auto">${GAME.shipsLive?"live":"sample"}</span>
+    </div>
+    <div class="treewrap" id="twrap">
+      <div class="tctrl"><button onclick="treeZoom(1.25)" title="zoom in">+</button><button onclick="treeZoom(0.8)" title="zoom out">−</button><button onclick="treeFit()" title="fit to view">⤢</button></div>
+      <svg id="tsvg" xmlns="http://www.w3.org/2000/svg"><g id="tg"></g></svg>
+      <div class="tlegend">${[1,2,4,5,6].map(r=>`<span><i style="background:${RCOLOR[r]}"></i>${RARITY[r][0]}</span>`).join("")}</div>
+    </div>
+    <div class="card" id="tdetail" style="margin-top:14px"><div class="muted">Click a node to see its details, cost and what it requires/unlocks.</div></div>`;
+  treeView.init=false;drawTree();setupTreePanZoom();
+  $("#tcat").addEventListener("change",e=>{treeView.cat=e.target.value;treeView.init=false;renderTree();});
+}
+
+/* ---------- FARM LIST (from planned collections) ---------- */
+function toggleFarm(name){state.farm=state.farm||{};state.farm[name]=!state.farm[name];if(!state.farm[name])delete state.farm[name];save();renderCollections();}
+function farmListHTML(){
+  const planned=COLLECTIONS.filter(c=>state.collections[c.id]==="plan");
+  if(!planned.length)return `<div class="muted">Mark some sets as <b>PLAN</b> above and your farm checklist appears here — every item to collect, de-duplicated.</div>`;
+  const map={};
+  planned.forEach(c=>{c.items.split(",").forEach(raw=>{let nm=raw.trim().replace(/\s*×\s*\d+/,"").replace(/⭐.*$/,"").trim();if(!nm)return;
+    const key=nm.toLowerCase();(map[key]=map[key]||{name:nm,sets:[]}).sets.push(c.id);});});
+  const rows=Object.values(map).sort((a,b)=>a.name>b.name?1:-1);
+  return `<div class="grid" style="gap:8px">${rows.map(r=>{const it=GAME.nameIx[r.name.toLowerCase()];const done=state.farm&&state.farm[r.name];
+    return `<div class="chk ${done?"done":""}" onclick="toggleFarm('${r.name.replace(/'/g,"\\'")}')">
+      <input type="checkbox" ${done?"checked":""} onclick="event.stopPropagation();toggleFarm('${r.name.replace(/'/g,"\\'")}')">
+      ${thumb(it?it.ic:null,it?it.r:3,r.name)}
+      <div class="t"><div class="nm">${esc(r.name)}</div><div class="meta">needed by: ${r.sets.join(", ")}</div></div>
+    </div>`;}).join("")}</div>
+    <div class="note tip" style="margin-top:10px">Where to farm each item → see <b>Collection Items by Rarity &amp; Location</b> in the vault.</div>`;
+}
+
+/* ---------- ROULETTE SIMULATOR ---------- */
+function runRouletteSim(){
+  const stack=Math.max(1,+$("#simStack").value||0),target=Math.max(1,+$("#simTarget").value||0),maxSpins=Math.max(1,+$("#simSpins").value||20);
+  const bet=ROULETTE.find(b=>b.name===$("#simBet").value)||ROULETTE[10];
+  const stake=Math.min(Math.max(+$("#simStake").value||1,1),CAP);
+  const TRIALS=10000;let success=0,bust=0,sumEnd=0,maxEnd=0;const ends=[];
+  for(let t=0;t<TRIALS;t++){let bal=stack;
+    for(let i=0;i<maxSpins;i++){if(bal>=target)break;const st=Math.min(stake,CAP);if(bal<st){break;}
+      if(Math.random()<bet.win)bal+=st*bet.pays;else bal-=st;}
+    if(bal>=target)success++;if(bal<stake)bust++;ends.push(bal);sumEnd+=bal;if(bal>maxEnd)maxEnd=bal;}
+  ends.sort((a,b)=>a-b);const median=ends[Math.floor(TRIALS/2)];
+  // histogram
+  const top=Math.max(maxEnd,target*1.2,1);const B=12;const buckets=new Array(B).fill(0);
+  ends.forEach(e=>{let k=Math.floor(e/top*B);if(k>=B)k=B-1;if(k<0)k=0;buckets[k]++;});
+  const bmax=Math.max(...buckets);const W=100/B;
+  const bars=buckets.map((v,k)=>{const h=bmax?v/bmax*100:0;const lo=Math.round(top*k/B);
+    return `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px">
+      <div style="width:70%;height:${h}%;min-height:1px;background:linear-gradient(180deg,var(--rr-accent),var(--rr-accent2));border-radius:3px 3px 0 0"></div>
+      <div style="font-size:9px;color:var(--rr-muted);font-family:var(--rr-mono)">${FMTk(lo)}</div></div>`;}).join("");
+  $("#simOut").innerHTML=`
+    <div class="row" style="gap:18px;margin-bottom:10px">
+      <div class="tile"><span class="k">Reach ${FMT(target)}</span><span class="v green sm num">${(success/TRIALS*100).toFixed(1)}%</span></div>
+      <div class="tile"><span class="k">Go bust</span><span class="v red sm num">${(bust/TRIALS*100).toFixed(1)}%</span></div>
+      <div class="tile"><span class="k">Median end</span><span class="v sm num">${FMT(median)}</span></div>
+    </div>
+    <div style="display:flex;gap:3px;height:140px;align-items:flex-end;border-bottom:1px solid var(--rr-border);padding-bottom:2px">${bars}</div>
+    <div class="meta muted" style="font-size:11.5px;margin-top:6px">10,000 simulated sessions · ${bet.name} @ ${FMT(stake)}/spin · up to ${maxSpins} spins · stop at target or bust. Distribution of final balances.</div>`;
+}
+Object.assign(window,{renderItems,itemDetail,closeModal,renderTree,treeZoom,treeFit,treeSelect,toggleFarm,runRouletteSim,setCash});
+
 /* ============================================================= INIT ============================================================= */
 function init(){
   applyTheme();
@@ -899,6 +1233,7 @@ function init(){
   const start=(location.hash.replace("#","")||"dashboard");
   show(TABS.some(t=>t[0]===start)?start:"dashboard");
   fetchServers(false);
+  loadGameData();
   // live clock for timers
   setInterval(()=>{
     if(document.querySelector("#v-servers.active"))renderWipeInto("wipeBody");

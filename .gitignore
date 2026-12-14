@@ -14,3 +14,7 @@ app/dist/
 app/*.spec
 app/__pycache__/
 __pycache__/
+
+# Launcher runtime cache (self-seeded on first online run)
+app/cache/
+app/data/
